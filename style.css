@@ -36,7 +36,7 @@ nav a{padding:10px 0}
 @media (prefers-reduced-motion:reduce){#mode svg{transition:none}}
 
 .ouverture{max-width:1120px;margin:0 auto;padding:32px 24px 150px;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:0 8px;align-items:center}
-.ouverture h1{font-size:clamp(44px,5.5vw,71px)}
+.ouverture h1{font-size:clamp(42px,5.3vw,67px)}
 .titre{align-self:end}.suite{grid-column:1;align-self:start}.suite p{font-size:21px}.ouverture .portrait{grid-column:2;grid-row:1/3}
 .ouverture .chapo{margin-top:24px}
 .bouton{display:inline-flex;align-items:center;min-height:60px;padding:0 32px;border-radius:30px;background:var(--bouton);color:var(--sur-bouton);font-size:20px;font-weight:700;text-decoration:none}
@@ -154,7 +154,7 @@ html{scroll-padding-top:60px}nav a{display:none}nav .retour,nav .projets-lien{di
 .rang{margin-top:36px}.rang+.rang{margin-top:96px}.projets{gap:100px 0}.moi{row-gap:76px;padding-top:16px!important}
 /* la page de garde tient sur le premier ecran */
 .ouverture{padding:22px 24px 116px;gap:0}.titre,.suite{align-self:auto}.ouverture .portrait{grid-column:1;grid-row:auto;max-width:none;width:clamp(170px,calc((100svh - 322px)/1.15),min(82vw,440px));margin:10px auto 0}
-.ouverture h1{font-size:clamp(28px,10vw,54px)}.ouverture .chapo{margin-top:12px;font-size:19px;line-height:1.4}
+.ouverture h1{font-size:clamp(28px,calc((100vw - 48px)/8.95),54px)}.ouverture .chapo{margin-top:12px;font-size:19px;line-height:1.4}
 .suite{padding:14px 6px 0 0}
 .bouton.flottant{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:52px;padding:0 24px;font-size:18px}
 .suite p{font-size:inherit}#mot{margin-top:16px}#mot form{padding:20px 20px 16px}#mot h2{font-size:26px}#mot .fermer{right:10px;top:9px}#mot label{margin:14px 0 6px;line-height:1.35}#mot textarea{min-height:0;height:104px}#mot .bouton{margin-top:18px;min-height:54px}#mot p{margin-top:12px}.flottant.accueil{padding:0 20px}

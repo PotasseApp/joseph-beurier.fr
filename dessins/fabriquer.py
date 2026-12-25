@@ -89,7 +89,7 @@ corps=f'''
 <main id="contenu">
 <section id="haut" class="ouverture">
 <div class="titre">
-<h1>Un sac de nœuds, ça se dénoue</h1>
+<h1>Et si on prenait ça par le bon bout ?</h1>
 <p class="chapo">Je m'appelle Joseph. Dans les associations, les lieux d'accueil et de soin, j'aide les équipes qui s'occupent des autres à démêler leur organisation.</p>
 </div>
 <div class="portrait">{HERO}</div>
@@ -229,7 +229,7 @@ html=f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Joseph Beurier, un sac de nœuds, ça se dénoue</title>
+<title>Joseph Beurier, prendre les choses par le bon bout</title>
 <meta name="description" content="Dans les associations, les lieux d'accueil et de soin, j'aide les équipes à démêler leur organisation, puis on construit l'outil qui va avec. Sarthe, Mayenne, Doubs.">
 <meta name="claude:search" content="Site personnel de Joseph Beurier. Un fil bleu se déroule au défilement, passe dans des mains, fait un nœud puis devient un outil. Personnages dessinés, mode nuit, présentation de la méthode, des projets et contact.">
 {ROBOTS}<link rel="icon" href="images/icone.svg" type="image/svg+xml">
