@@ -64,14 +64,14 @@ CRAYON='<g id="crayon">'+CR_+'</g>'
 hum=['sourire','pense','inquiet','agace','crie','grand','surpris']
 def acteur(f,x,cl):
   c,m=f;return f'<g class="acteur {cl}" data-m="sourire" transform="translate({x} 0)">{c}</g>',f'<g class="acteur {cl}" transform="translate({x} 0)">{m}</g>'
-X=[30,335,640,945]
+X=[30,312,594,876]  # à garder identique dans fil.js
 A=[acteur(gens('accueil',objet='',moods=hum,mains=2,dx=5,tilt=0),X[0],'a0'),acteur(gens('affaires',objet='',moods=hum,mains=2,dx=5),X[1],'a1'),
    acteur(gens('planete',objet='',moods=hum,mains=2,dx=0,tilt=0),X[2],'a2'),acteur(joseph(pose='tient',objet='x',moods=hum,mains=2,dx=-5),X[3],'a3')]
-COLERE='<g class="colere">'+P('M728 44 C716 30 736 22 724 6 M790 34 C780 18 802 12 792 -6 M850 44 C840 30 862 22 852 8',s='#E0432F',w=5)+P('M700 78 L682 66 M880 78 L898 66',s='#E0432F',w=5)+'</g>'
-JOUES=f'<g class="joues"><circle cx="766" cy="152" r="8" fill="#FF7F6B"/><circle cx="815" cy="152" r="8" fill="#FF7F6B"/></g>'
+COLERE=f'<g class="colere" transform="translate({X[2]-640} 0)">'+P('M728 44 C716 30 736 22 724 6 M790 34 C780 18 802 12 792 -6 M850 44 C840 30 862 22 852 8',s='#E0432F',w=5)+P('M700 78 L682 66 M880 78 L898 66',s='#E0432F',w=5)+'</g>'
+JOUES=f'<g class="joues" transform="translate({X[2]-640} 0)"><circle cx="766" cy="152" r="8" fill="#FF7F6B"/><circle cx="815" cy="152" r="8" fill="#FF7F6B"/></g>'
 XJ=X[3]
 CASES=f'<g class="cases">'+F(f'M{XJ+72} 248 L{XJ+230} 246 L{XJ+232} 366 L{XJ+70} 368 Z',W)+re_(XJ+72,248,158,30,C)+re_(XJ+84,292,62,28,Y)+re_(XJ+156,291,62,28,'#4A5478')+re_(XJ+84,330,62,28,VE)+re_(XJ+156,329,62,28,R)+'</g>'
-SCENE=var_(f'<svg id="scene" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Un nœud bleu passe de main en main. Il se serre, une femme s’énerve, puis Joseph le dénoue et en fait un outil." viewBox="0 -30 1280 432">{cuire("".join(a[0] for a in A)+COLERE)}{JOUES}{cuire(CASES)}<path id="noeud-halo"/><path id="noeud"/>{cuire("".join(a[1] for a in A))}<g id="crayon-scene">{CR_}</g></svg>')
+SCENE=var_(f'<svg id="scene" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Un nœud bleu passe de main en main. Il se serre, une femme s’énerve, puis Joseph le dénoue et en fait un outil." viewBox="0 8 1211 394">{cuire("".join(a[0] for a in A)+COLERE)}{JOUES}{cuire(CASES)}<path id="noeud-halo"/><path id="noeud"/>{cuire("".join(a[1] for a in A))}<g id="crayon-scene">{CR_}</g></svg>')
 # blanc au-dessus de chaque dessin, retire pour ne pas laisser de vide
 HAUT={"versions":54,"quivient":14,"montre":88,"tourne":155}
 def scene(k,l):return f'<div class="scene" data-n="sol">{S(sg(SIT[k]),f"0 {HAUT.get(k,0)} 480 {400-HAUT.get(k,0)}",l)}</div>'
@@ -102,7 +102,7 @@ corps=f'''
 <div class="epingle">
 <div class="recits" aria-live="off">
 <div class="recit"><h2>Un jour, un nœud arrive</h2><p>Une liste de plus, un changement de dernière minute. Rien de grave. On le prend, on se dit qu'on verra plus tard.</p></div>
-<div class="recit"><h2>Il passe de main en main</h2><p>Un fichier par-ci, un message par-là, chacun fait de son mieux. Puis quelqu'un tire dessus, et il se serre. Ce n'est pas elle le problème, c'est le nœud.</p></div>
+<div class="recit"><h2>Il passe de main en main</h2><p>Un fichier <span class="nb">par-ci</span>, un message <span class="nb">par-là</span>. Puis quelqu'un tire dessus, et il se serre. Ce n'est pas elle le problème, c'est le nœud.</p></div>
 <div class="recit"><h2>On s'arrête et on regarde</h2><p>Je ne tire pas. Je demande d'où vient le fil, qui le tient, et à quoi il sert. On cherche le bon bout ensemble.</p></div>
 <div class="recit"><h2>Le même fil devient l'outil</h2><p>Une fois dénoué, il relie les gens. Il n'y a plus qu'à le mettre en forme : un planning, une liste, une appli. Ce dont vous avez besoin, pas plus.</p></div>
 </div>

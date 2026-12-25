@@ -32,9 +32,9 @@ def visage(m='sourire',dx=0,barbe=0):
   return f'<g class="oeil">{yeux}</g>'+nez+s+bo.get(m,bo['sourire'])
 def cou(p):return P(f'M{cx-15} {cy+36} C{cx-14} {cy+54} {cx-16} {cy+62} {cx-22} {cy+70} L{cx+24} {cy+70} C{cx+17} {cy+60} {cx+16} {cy+50} {cx+17} {cy+36}',p)
 def crane(p):return P(f'M{cx-37} {cy-8} C{cx-39} {cy+20} {cx-26} {cy+47} {cx+1} {cy+48} C{cx+28} {cy+47} {cx+40} {cy+20} {cx+38} {cy-8} C{cx+37} {cy-38} {cx+20} {cy-50} {cx} {cy-50} C{cx-21} {cy-50} {cx-36} {cy-36} {cx-37} {cy-8} Z',p)
-def buste(f):
+def buste(f,bas=392):
   t=cy+62
-  return P(f'M{cx-24} {t} C{cx-54} {t+8} {cx-78} {t+18} {cx-86} {t+52} C{cx-93} {t+92} {cx-95} {t+150} {cx-96} 392 L{cx+97} 392 C{cx+97} {t+150} {cx+93} {t+92} {cx+87} {t+52} C{cx+79} {t+18} {cx+54} {t+8} {cx+25} {t} C{cx+12} {t+14} {cx-10} {t+14} {cx-24} {t} Z',f)
+  return P(f'M{cx-24} {t} C{cx-54} {t+8} {cx-78} {t+18} {cx-86} {t+52} C{cx-93} {t+92} {cx-95} {t+150} {cx-96} {bas} L{cx+97} {bas} C{cx+97} {t+150} {cx+93} {t+92} {cx+87} {t+52} C{cx+79} {t+18} {cx+54} {t+8} {cx+25} {t} C{cx+12} {t+14} {cx-10} {t+14} {cx-24} {t} Z',f)
 # cheveux -> (derriere, devant)
 def cheveux(k,h):
   a,z='',''
@@ -98,7 +98,7 @@ POSES={
  'pointe':(('M70 242 C62 306 110 326 150 318','M70 242 C66 278 78 300 96 312',166,316,1,0,main),('M230 240 C262 268 262 300 246 312','M230 240 C250 258 256 272 256 284',235,320,-1,0,main)),
 }
 _n=0
-def personne(peau=1,chev='court',ch=I,haut=Y,mood='sourire',dx=0,tilt=0,pose='tient',objet='',acc='',avant='',barb=0,jo=None,court=0,lun=0,sol=0,mains=1,moods=None,tatouage=0,bc=None):
+def personne(peau=1,chev='court',ch=I,haut=Y,mood='sourire',dx=0,tilt=0,pose='tient',objet='',acc='',avant='',barb=0,jo=None,court=0,lun=0,sol=0,mains=1,moods=None,tatouage=0,bc=None,bas=392):
   p=PEAUX[peau] if isinstance(peau,int) else peau
   a,z=jo_chev(jo) if jo else cheveux(chev,ch)
   f=''.join(f'<g class="m m-{v}">{visage(v,dx,barb)}</g>' for v in moods) if moods and isinstance(moods[0],str) else ''.join(f'<g style="opacity: {{{{ {k} }}}}">{visage(v,dx,barb)}</g>' for k,v in moods) if moods else visage(mood,dx,barb)
@@ -119,7 +119,7 @@ def personne(peau=1,chev='court',ch=I,haut=Y,mood='sourire',dx=0,tilt=0,pose='ti
     hd=d[6](d[2],d[3],p,d[4],d[5]);hm=hm.replace(hd,'')
     _b=bras;coucou='<g transform="translate(244 250)"><g class="coucou"><g transform="translate(-244 -250)">'+_b(d)+hd+(t2 if pose=='salut' else '')+'</g></g></g>'
     bras=lambda q:coucou if q is d else _b(q)
-  corps=t(a)+cou(p)+buste(haut)+acc+(bras(d)+bras(g) if pose!='menton' and pose!='tel' else bras(g))+tete+(bras(d) if pose in('menton','tel') else '')
+  corps=t(a)+cou(p)+buste(haut,bas)+acc+(bras(d)+bras(g) if pose!='menton' and pose!='tel' else bras(g))+tete+(bras(d) if pose in('menton','tel') else '')
   return corps+objet+(hm if mains else '') if mains!=2 else (corps,hm)
 def cr(p):
   o=f'M{p[0][0]:.0f} {p[0][1]:.0f}'
@@ -186,7 +186,7 @@ SIT={}
 SIT['seule']=(fil('M-10 70 C60 40 90 150 150 190')+fil('M-10 230 C40 190 90 260 150 250')+fil('M490 60 C420 30 400 150 330 190')+fil('M490 220 C440 190 400 260 330 250')+fil(cr([(150,60)]+noeud(246,46,38,17)+[(330,70),(400,20),(490,10)]))
   +T(personne(3,'carre','#5B2E22',R,pose='tel',mood='inquiet'),90,0)+GS+bulle(6,84,96,54,Y)+P('M26 110 L80 109','none',I,3)+env(8,250,C)+env(404,86,R)+bulle(384,236,92,54,W,0)+P('M404 262 L454 261','none',I,3))
 SIT['versions']=T(personne(1,'queue','#B5472F',V,pose='ecarte',mood='surpris'),90,0)+GS+feuille(30,290,'v1',-7)+feuille(136,284,'v2',4,'#CFE0FF')+feuille(244,286,'final',-3,Y)+feuille(350,288,'final 2',7,R)
-SIT['quivient']=T(coord(pose='ecarte',mood='inquiet',dx=6),-6,78,.8)+T(personne(3,'casquette',B,N,barb=1,bc='#C65F3A',pose='ecarte',mood='surpris',dx=-6),246,78,.8)+GS+fil('M0 60 C90 100 170 90 204 60 C196 16 282 10 280 56 C280 86 242 84 242 116',7)+O(242,142,6,B,B)
+SIT['quivient']=T(coord(pose='ecarte',mood='inquiet',dx=6),-6,78,.8)+T(personne(3,'casquette',B,N,barb=1,bc='#C65F3A',pose='ecarte',mood='surpris',dx=-6),246,78,.8)+GS+fil('M204 60 C196 16 282 10 280 56 C280 86 242 84 242 116',7)+O(242,142,6,B,B)
 SIT['ecoute']=T(cuisiniere(pose='ecarte',mood='inquiet',dx=8),-6,78,.8)+T(joseph('ferme','menton',dx=-6),246,78,.8)+GS+bulle(128,4,150,96)+P(cr(noeud(203,52,34,17)),'none',B,4.5)
 SIT['montre']=T(joseph('grand','tient',objet=OBJ['ecran'].replace('M0 320 C22 320 46 326 70 316','M70 316'),dx=8),0,78,.8)+T(coord(pose='menton',mood='sourire',dx=-7),236,78,.8)+GS
 SIT['essaie']=T(jardin(objet=OBJ['tel'],mood='pense'),0,78,.8)+T(joseph('surpris','menton',dx=-9,cheveu='chignon'),236,78,.8)+GS+bulle(166,14,132,62,Y,1)+f'<text x="232" y="54" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="25" fill="{I}">Ça coince</text>'
@@ -202,20 +202,27 @@ VESTE=P('M126 186 L150 262 L176 186 C164 200 138 200 126 186 Z',W)+P('M124 187 C
 FEM=P('M150 214 C166 214 176 226 176 240 C176 254 166 265 150 265 C134 265 124 254 124 240 C124 226 134 214 150 214 Z M150 265 L150 298 M136 283 L164 283','none',B,6)
 CASQ=P('M106 128 C98 62 202 56 196 128','none',I,8)+P('M98 116 C92 116 92 146 100 148 L110 146 L110 116 Z M190 116 L190 146 L202 146 C208 142 208 118 202 116 Z',B)
 BEBE=P('M96 250 C100 330 200 334 206 248 C186 270 118 272 96 250 Z',Y)+O(150,248,25,PEAUX[2])+P('M141 250 C143 254 147 254 149 250 M154 250 C156 254 160 254 162 250',w=2.4)+P('M128 238 C134 220 166 220 172 238 C160 230 140 230 128 238 Z',I)
-FAUT=''.join(O(x,332,56,'none',I,13)+O(x,332,56,'none',B,7)+O(x,332,7,W) for x in(34,266))+P('M60 296 L60 270 M240 296 L240 270',w=5)
-OBJ['mega']=F('M88 280 L122 282 L196 250 L198 340 L122 314 L90 314 Z',Y)+fil('M0 320 C30 322 60 330 90 314 L88 280 L122 282 L196 250 L198 340 L122 314 L90 314 M122 282 L122 314 M104 315 L112 350 L128 348 L122 316 M198 330 C230 330 270 320 300 320')+P('M214 276 L232 266 M218 296 L240 296 M214 314 L230 322','none',I,4)
+def roue(x):return f'<ellipse cx="{x}" cy="335" rx="14" ry="51" fill="{W}" stroke="{I}" stroke-width="12"></ellipse><ellipse cx="{x}" cy="335" rx="14" ry="51" fill="none" stroke="{B}" stroke-width="6.4"></ellipse>'+P(f'M{x} 290 L{x} 380 M{x-7} 310 L{x+7} 360 M{x+7} 310 L{x-7} 360',w=1.6)
+# une personne assise dans un fauteuil roulant, vue de face
+def fauteuil(**o):
+  corps,mains=personne(3,'ras',I,Y,**{'dx':-5,'mood':'grand',**o,'objet':'','mains':2,'bas':322})
+  dos=P('M92 262 L92 172 C92 164 88 162 80 163 L62 166 M208 262 L208 172 C208 164 212 162 220 163 L238 166',w=7)
+  jambe=lambda s:f'<g transform="translate({0 if s else 300} 0) scale({1 if s else -1} 1)">'+P('M96 288 C96 264 104 262 122 262 C142 262 149 270 149 290 L144 372 L106 372 Z','#4A5478')+P('M100 386 C98 372 108 364 122 364 C137 364 146 372 145 386 Z',R)+'</g>'
+  assise=P('M84 276 L216 276 L214 296 L86 296 Z',B)
+  pied=P('M92 389 L148 389 M152 389 L208 389',w=5)
+  return dos+T(corps,27,16,.82)+assise+jambe(1)+jambe(0)+pied+roue(76)+roue(224)+fil('M0 320 C18 320 32 322 55 322 M245 322 C268 322 282 320 300 320')+T(mains,27,16,.82)
 OBJ['velo']=O(98,336,34,W,'none',0)+O(204,336,34,W,'none',0)+fil('M0 320 C24 320 44 326 64 336 C64 314 80 302 98 302 C118 302 132 318 132 336 C132 356 118 370 98 370 C80 370 64 356 64 336 M98 336 L122 288 L176 286 L148 338 L98 336 M148 338 L116 276 M104 276 L128 275 M176 286 L204 336 M172 270 L176 286 M160 268 L180 270 C190 272 190 282 184 284 M238 336 C238 356 222 370 204 370 C186 370 170 356 170 336 C170 316 186 302 204 302 C222 302 238 316 238 336 C252 326 276 320 300 320')
 OBJ['mallette']=F('M80 284 L222 282 L224 364 L82 366 Z',Y)+fil('M0 320 C30 320 60 328 81 316 L80 284 L222 282 L224 364 L82 366 L81 316 L223 314 M124 283 C122 258 128 254 150 254 C174 254 180 258 178 282 M142 308 L160 308 L160 324 L142 324 Z M224 316 C250 326 276 320 300 320')
 OBJ['terre']=O(150,310,52,C,'none',0)+F('M112 290 C124 270 146 272 146 284 C146 296 128 296 128 308 C128 318 114 312 104 304 Z M160 300 C176 288 196 296 200 310 C196 332 180 344 170 338 C160 330 166 316 160 300 Z',VE)+fil('M0 320 C40 320 70 330 98 312 C98 282 122 258 150 258 C180 258 202 282 202 310 C202 340 180 362 150 362 C122 362 98 340 98 312 M202 314 C230 330 270 320 300 320')
 def gens(k,**o):
   d=dict(
-   accueil=lambda:personne(3,'foulard',Y,M,acc=drape(Y),**{'objet':OBJ['cle'],'mood':'grand',**o}),
+   accueil=lambda:personne(3,'queue',I,M,acc=COL,**{'objet':OBJ['cle'],'mood':'grand',**o}),
    affaires=lambda:personne(1,'raie','#5B2E22','#4A5478',acc=COSTUME,**{'objet':OBJ['mallette'],'mood':'sourire','dx':5,**o}),
    feministe=lambda:personne(0,'court','#5B2E22',Y,**{'pose':'poing','mood':'grand',**o}),
    ecolo=lambda:personne(2,'queue','#5B2E22',VE,acc=BRET,**{'objet':OBJ['velo'],'dx':5,'tilt':4,**o}),
    soignante=lambda:personne(4,'foulard',C,W,acc=drape(C),**{'objet':OBJ['tasse'],'dx':-5,'tilt':-4,**o}),
    prof=lambda:personne(1,'foulard',R,'#1B3FBE',acc=drape(R),lun=1,**{'objet':OBJ['livre'],**o}),
-   fauteuil=lambda:personne(3,'ras',I,Y,barb=0,**{'objet':FAUT,'mood':'grand','dx':-5,**o}),
+   fauteuil=lambda:fauteuil(**o),
    parent=lambda:personne(4,'tresses','#7A3B2A',R,**{'objet':BEBE,'mood':'ferme',**o}),
    turban=lambda:personne(3,'turban',B,W,barb=1,bc='#8A6A55',acc=COL,**{'objet':OBJ['calcul'],**o}),
    jeune=lambda:personne(1,'carre',LIL,N,avant=CASQ,**{'objet':OBJ['tel'],'dx':-4,'tilt':-5,**o}),
@@ -232,8 +239,8 @@ _g=lambda k,x,y=78,s=.8,m=0,**o:T(gens(k,**{'objet':'','tilt':0,**o}) if k!='jo'
 SIT['tire']=_g('affaires',-22,pose='tire',mood='agace',dx=6)+_g('feministe',262,m=1,pose='tire',mood='agace',dx=6)+GS+fil('M166 334 L214 334')+fil(cr(noeud(240,334,28,21)))+fil('M266 334 L314 334')+P('M206 290 L196 274 M240 286 L240 266 M274 290 L284 274')
 SIT['relie']=_g('affaires',-22,pose='tire',mood='grand',dx=6)+_g('feministe',262,m=1,pose='tire',mood='grand',dx=6)+GS+fil('M-10 340 C60 330 110 340 166 334 C200 350 210 300 190 300 C176 304 186 344 240 340 C290 340 306 304 292 300 C276 300 284 346 314 334 C370 340 430 330 490 340')
 SIT['versions']=T(gens('patronne',objet='',pose='ecarte',mood='surpris'),90,0)+GS+feuille(30,290,'v1',-7)+feuille(136,284,'v2',4,'#CFE0FF')+feuille(244,286,'final',-3,Y)+feuille(350,288,'final 2',7,R)
-SIT['quivient']=_g('soignante',-6,pose='ecarte',mood='inquiet',dx=6)+_g('turban',246,pose='ecarte',mood='surpris',dx=-6)+GS+fil('M0 60 C90 100 170 90 204 60 C196 16 282 10 280 56 C280 86 242 84 242 116',7)+O(242,142,6,B,B)
-SIT['ecoute']=_g('accueil',-6,pose='ecarte',mood='inquiet',dx=8)+_g('jo',246,mood='ferme',pose='menton',dx=-6)+GS+bulle(128,4,150,96)+P(cr(noeud(203,52,34,17)),'none',B,4.5)
+SIT['quivient']=_g('soignante',-6,pose='ecarte',mood='inquiet',dx=6)+_g('turban',246,pose='ecarte',mood='surpris',dx=-6)+GS+fil('M204 60 C196 16 282 10 280 56 C280 86 242 84 242 116',7)+O(242,142,6,B,B)
+SIT['ecoute']=_g('accueil',-6,pose='ecarte',mood='inquiet',dx=8)+_g('jo',246,mood='ferme',pose='menton',dx=-6)+GS+bulle(128,4,150,96)+P(cr(noeud(203,52,34,17)),'none',B,4.5)+'<g class="question">'+bulle(408,82,68,54)+f'<text x="442" y="122" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="38" fill="{B}">?</text></g>'
 SIT['montre']=_g('jo',0,mood='grand',pose='tient',objet=OBJ['ecran'].replace('M0 320 C22 320 46 326 70 316','M70 316').replace('M230 316 C252 326 278 320 300 320',''),dx=8)+_g('ancienne',236,pose='menton',mood='sourire',dx=-7)+GS
 SIT['essaie']=_g('jeune',0,objet=OBJ['tel'].replace('M181 318 C210 334 270 320 300 320',''),mood='pense')+_g('jo',236,mood='surpris',pose='menton',dx=-9)+GS+bulle(166,14,132,62,Y,1)+f'<text x="232" y="54" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="25" fill="#1E1B2C">Ça coince</text>'
 SIT['tourne']=T(gens('soignante'),-8,148,.62)+T(gens('fauteuil'),160,148,.62)+T(gens('planete'),328,148,.62)+GS

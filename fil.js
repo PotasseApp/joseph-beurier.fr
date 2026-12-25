@@ -95,22 +95,27 @@
 
   /* ---------- le trajet, calculé d'après la mise en page ---------- */
   const flottant = $('.flottant'), contact = $('#ecrire'), histoire = $('#histoire'), epingle = $('.epingle'), scene = $('#scene'), coeur = $('#coeur');
-  let A, B, G, allumes = [];
+  let A, B, G, allumes = [], reponse = null;
   function mesurer(el) {
     const r = el.getBoundingClientRect(), b = document.body.getBoundingClientRect();
     return { el, x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height };
   }
-  const vue = (x) => scene.setAttribute('viewBox', G && G.etroit || innerWidth <= 820 ? `${x.toFixed(1)} 4 420 396` : '0 -30 1280 432');
+  /* les quatre personnes, tous les 282 ; sur téléphone, on n'en voit qu'une partie à la fois */
+  const X = [30, 312, 594, 876], LARGE = X[3] + 335;
+  const vue = (x) => scene.setAttribute('viewBox', G.un ? `${x.toFixed(1)} 4 ${G.fen} 396` : `0 8 ${LARGE} 394`);
 
   function poser() {
     const W = document.body.clientWidth, etroit = innerWidth <= 820, m = Math.max(11, (W - 1120) / 2 - 34), serre = m < 40, h = mesurer(histoire), e = mesurer(epingle), H = e.h;
-    G = { W, H, etroit, h, taille: etroit ? 0.8 : 1 };
+    /* un téléphone couché : le dessin à gauche, le texte à droite */
+    const couche = innerWidth >= 600 && innerHeight < 520;
+    G = { W, H, etroit, un: etroit || couche, h, taille: etroit ? 0.8 : 1, fen: Math.round(innerWidth > 560 ? 420 : borne(420 - (H - 600) * 0.36, 350, 420)) };
+    scene.style.aspectRatio = G.un ? `${G.fen}/396` : '';
 
     /* repères de la scène : où passe la verticale de gauche, où sort celle de droite */
     const er = epingle.getBoundingClientRect(), inv = (x, y) => { const p = new DOMPoint(x, y).matrixTransform(scene.getScreenCTM().inverse()); return [p.x, p.y]; };
     const px = (x) => new DOMPoint(x, 0).matrixTransform(scene.getScreenCTM()).x - document.body.getBoundingClientRect().left;
     vue(0); G.k = scene.getScreenCTM().a; G.haut = inv(0, er.top)[1]; G.xg = px(30);
-    vue(860); G.bas = inv(0, er.bottom)[1]; G.xd = etroit ? W - 12 : px(1250); G.xr = inv(G.xd + document.body.getBoundingClientRect().left, er.top)[0];
+    vue(LARGE - G.fen); G.bas = inv(0, er.bottom)[1]; G.xd = etroit && !couche ? W - 12 : px(X[3] + 305); G.xr = inv(G.xd + document.body.getBoundingClientRect().left, er.top)[0];
 
     /* 1. le cœur, puis le fil qui en sort */
     const M = coeur.getScreenCTM(), b = document.body.getBoundingClientRect(), Lc = coeur.getTotalLength(), pc = [];
@@ -158,12 +163,16 @@
       }
     });
     B = new Fil($('#fil-b'), p, etroit ? 0.5 : 1);
+    /* la bulle « ? » de Joseph s'ouvre quand le crayon arrive sous lui */
+    const bq = $('.question');
+    reponse = null;
+    if (bq) { const s = sols.find((o) => o.el.contains(bq)), r = mesurer(s.el), x = r.x + r.w * 0.66; let g = 1e9, a = 0; B.p.forEach((q, i) => { const k = Math.abs(q[0] - x) + 3 * Math.abs(q[1] - s.y); if (k < g) { g = k; a = i * PAS; } }); reponse = { el: bq, a }; }
     allumes = sols.map((s) => { let g = 1e9, a = 0; B.p.forEach((q, i) => { const k = Math.abs(q[0] - s.x) + 3 * Math.abs(q[1] - s.y); if (k < g) { g = k; a = i * PAS; } }); return { el: s.el, a }; });
 
     /* 3. dans la scène : l'arrivée et le départ du fil */
     const plat = (q) => suivre(q.map((v) => [v[0], v[1], 0]), 6);
     G.arrivee = plat([[30, G.haut - 2], [30, G.haut + 60], [30, 150], [29, 270], [36, 326], [58, 339], [80, 322], [96, 313], [122, 313]]);
-    G.depart = plat([[1205, 316], [G.xr - 24, 322], [G.xr - 6, 342], [G.xr, 372], [G.xr, Math.max(380, G.bas - 4)], [G.xr, Math.max(386, G.bas + 1)]]);
+    G.depart = plat([[X[3] + 260, 316], [G.xr - 24, 322], [G.xr - 6, 342], [G.xr, 372], [G.xr, Math.max(380, G.bas - 4)], [G.xr, Math.max(386, G.bas + 1)]]);
     G.lv = Math.max(10, (G.bas - 372) * G.k);
     G.crayon = 1 / G.k;
     humeurs = []; dernier = null;
@@ -176,12 +185,12 @@
   /* ---------- la scène : le nœud passe de main en main ---------- */
   const noeud = $('#noeud'), halo = $('#noeud-halo'), recits = [...document.querySelectorAll('.recit')];
   const acteurs = [0, 1, 2, 3].map((i) => scene.querySelectorAll('.a' + i));
-  const X = [30, 335, 640, 945], K = 150, Y0 = 313;
+  const K = 150, Y0 = 313;
   /* [avancement, position du nœud, taille] */
-  const etapes = [[0, 180, 70], [0.16, 180, 68], [0.25, 485, 58], [0.27, 485, 56], [0.35, 790, 46], [0.4, 790, 30], [0.53, 790, 27], [0.62, 1095, 42], [0.68, 1095, 66], [1, 1095, 66]];
+  const C = X.map((x) => x + 150), etapes = [[0, C[0], 70], [0.16, C[0], 68], [0.25, C[1], 58], [0.27, C[1], 56], [0.35, C[2], 46], [0.4, C[2], 30], [0.53, C[2], 27], [0.62, C[3], 42], [0.68, C[3], 66], [1, C[3], 66]];
   const lire = (p, k) => { for (let i = 1; i < etapes.length; i++) if (p <= etapes[i][0]) { const a = etapes[i - 1], b = etapes[i]; return a[k] + (b[k] - a[k]) * phase(p, a[0], b[0]); } return etapes[etapes.length - 1][k]; };
   const OUTIL = (() => {
-    const q = [[985, 316], [1015, 312], [1017, 248], [1175, 246], [1177, 366], [1015, 368], [1016, 278], [1176, 276], [1176, 312], [1205, 316]], d = [0];
+    const q = [[985, 316], [1015, 312], [1017, 248], [1175, 246], [1177, 366], [1015, 368], [1016, 278], [1176, 276], [1176, 312], [1205, 316]].map((v) => [v[0] + X[3] - 945, v[1]]), d = [0];
     for (let i = 1; i < q.length; i++) d.push(d[i - 1] + Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]));
     return Array.from({ length: K }, (_, i) => { const s = d[d.length - 1] * i / (K - 1); let j = 0; while (j < q.length - 2 && d[j + 1] < s) j++; const f = (s - d[j]) / (d[j + 1] - d[j]); return [q[j][0] + (q[j + 1][0] - q[j][0]) * f, q[j][1] + (q[j + 1][1] - q[j][1]) * f]; });
   })();
@@ -208,7 +217,7 @@
     for (let x = 122; x < kx - r * 0.8; x += 24) { const pres = Math.min(...X.flatMap((a) => [Math.abs(x - a - 66), Math.abs(x - a - 234)])); pts.push([x, Y0 + mou * borne(pres / 40) * (0.6 + 0.4 * Math.sin(x / 37 + t / 900))]); }
     for (let j = 0; j < K; j++) {
       const i = j * 20 / (K - 1), n = [kx + tremble + Math.cos(i * 2.35) * r * (0.62 + 0.42 * Math.sin(i * 1.3)), Y0 - 6 + Math.sin(i * 2.35) * r * (0.56 + 0.42 * Math.cos(i * 0.9))];
-      const x = 985 + 220 * j / (K - 1), l = [x, Y0 + 3 * j / K + 16 * Math.sin((x - 985) / 35 + t / 700) * Math.sin(Math.PI * j / (K - 1))];
+      const x = X[3] + 40 + 220 * j / (K - 1), l = [x, Y0 + 3 * j / K + 16 * Math.sin(220 * j / (K - 1) / 35 + t / 700) * Math.sin(Math.PI * j / (K - 1))];
       const a = [n[0] + (l[0] - n[0]) * ouvre, n[1] + (l[1] - n[1]) * ouvre];
       pts.push([a[0] + (OUTIL[j][0] - a[0]) * outil, a[1] + (OUTIL[j][1] - a[1]) * outil]);
     }
@@ -238,7 +247,7 @@
     scene.classList.toggle('fache', rage); scene.classList.toggle('outil', p > 0.85);
     const ici = p < 0.17 ? 0 : p < 0.55 ? 1 : p < 0.78 ? 2 : 3;
     recits.forEach((e, i) => e.classList.toggle('ici', i === ici));
-    vue(borne(kx - 210, 0, 860));
+    vue(borne(kx - G.fen / 2, 0, LARGE - G.fen));
     return bout && pts.length > 1 ? pts[pts.length - 1] : null;
   }
 
@@ -289,6 +298,7 @@
     const q = max > 0 ? borne(ys / max) : 1, bas = h.y + h.h + Math.max(e < 1.2 * H ? apres - G.lv : -1e9, e >= 1.2 * H ? e - 0.36 * H : -1e9) + 0.42 * H * Math.pow(q, 6);
     const lb = calme ? B.L : ys < finEpingle ? 0 : B.longueur(bas);
     B.tracer(lb);
+    if (reponse) reponse.el.classList.toggle('vue', B.fait >= reponse.a);
     allumes.forEach((s) => s.el.classList.toggle('eteint', B.fait < s.a));
 
     const surA = A.fait > 0 && A.fait < A.L - 26 && lb <= 0, surB = lb > 0 && lb < B.L - 1;
