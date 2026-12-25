@@ -90,11 +90,11 @@ corps=f'''
 <section id="haut" class="ouverture">
 <div class="titre">
 <h1>Un sac de nœuds, ça se dénoue</h1>
-<p class="chapo">Je m'appelle Joseph. J'aide les associations, les lieux d'accueil et les équipes de soin à démêler leur organisation, puis on construit l'outil qui va avec.</p>
+<p class="chapo">Je m'appelle Joseph. Dans les associations, les lieux d'accueil et de soin, j'aide les équipes qui s'occupent des autres à démêler leur organisation.</p>
 </div>
 <div class="portrait">{HERO}</div>
 <div class="suite">
-<p>Un planning que personne ne comprend, des listes en quatre versions, une déclaration qui fait peur : on commence par regarder d'où ça vient. L'outil, c'est après.</p>
+<p>Vous avez des bénévoles, des plannings et beaucoup de bonne volonté. Et quelque part au milieu, un nœud. On regarde d'où il vient, puis on construit ensemble l'outil qui va avec.</p>
 <p class="boutons"><a class="bouton" href="#ecrire">Me raconter votre nœud</a></p>
 </div>
 </section>
@@ -219,7 +219,7 @@ html=f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joseph Beurier, un sac de nœuds, ça se dénoue</title>
-<meta name="description" content="J'aide les équipes et les bénévoles à démêler leur organisation, puis on construit ensemble l'outil qui va avec. Sarthe, Mayenne, Doubs.">
+<meta name="description" content="Dans les associations, les lieux d'accueil et de soin, j'aide les équipes à démêler leur organisation, puis on construit l'outil qui va avec. Sarthe, Mayenne, Doubs.">
 <meta name="claude:search" content="Site personnel de Joseph Beurier. Un fil bleu se déroule au défilement, passe dans des mains, fait un nœud puis devient un outil. Personnages dessinés, mode nuit, présentation de la méthode, des projets et contact.">
 {ROBOTS}<link rel="icon" href="images/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
