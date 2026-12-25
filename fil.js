@@ -8,18 +8,7 @@
   const phase = (p, a, b) => doux(borne((p - a) / (b - a)));
   const SVG = 'http://www.w3.org/2000/svg';
 
-  /* ---------- jour et nuit ---------- */
-  const mode = $('#mode'), racine = document.documentElement;
-  const estNuit = () => racine.dataset.theme ? racine.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  const etiquette = () => { mode.textContent = estNuit() ? 'Jour' : 'Nuit'; mode.setAttribute('aria-pressed', estNuit()); };
-  try { const m = localStorage.getItem('mode'); if (m) racine.dataset.theme = m; } catch (e) {}
-  mode.addEventListener('click', () => {
-    racine.dataset.theme = estNuit() ? 'light' : 'dark';
-    try { localStorage.setItem('mode', racine.dataset.theme); } catch (e) {}
-    etiquette();
-  });
-  new MutationObserver(etiquette).observe(racine, { attributes: true, attributeFilter: ['data-theme'] });
-  etiquette();
+  const racine = document.documentElement;
 
   /* ---------- une ligne tracée à main levée ---------- */
   const PAS = 4;

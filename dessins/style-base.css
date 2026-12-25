@@ -20,7 +20,7 @@ svg path,svg circle{stroke-linecap:round;stroke-linejoin:round}
 
 .tete-page{position:sticky;top:0;z-index:5;background:var(--fond);border-bottom:2px solid var(--encre)}
 .tete-page>div{max-width:1200px;height:70px;margin:0 auto;padding:0 24px;display:flex;gap:32px;align-items:center;justify-content:space-between}
-.nom{font-size:22px;font-weight:700;text-decoration:none;padding:8px 0}
+.nom{white-space:nowrap;font-size:22px;font-weight:700;text-decoration:none;padding:8px 0}
 nav{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center}
 nav a{padding:10px 0}
 #mode{min-height:44px;padding:0 20px;border:2.5px solid currentColor;border-radius:22px;background:none;color:inherit;font:700 17px Atkinson,Arial,sans-serif;cursor:pointer}
@@ -76,6 +76,15 @@ section>.large:first-child{padding-top:88px}
 .contact>div:first-child{padding-bottom:64px}
 .adresse{display:inline-block;margin:52px 0 0 24px;font-size:clamp(20px,2.4vw,28px);font-weight:700;text-decoration:none}
 .pied{margin-top:80px;font-size:16px}
+.pied a{display:inline-block;padding:10px 18px 10px 0}
+.texte{max-width:760px;margin:0 auto;padding:72px 24px 40px}
+.texte h1{font-size:clamp(40px,5vw,64px)}
+.texte h2{font-size:clamp(25px,2.4vw,31px);line-height:1.2}
+.texte section{margin-top:48px}
+.texte ul{margin:16px 0 0;padding-left:22px}.texte li{margin-top:6px}
+.texte .date{font-size:16px}
+.petit-fil{display:block;width:100%;max-width:640px;margin:20px 0 8px;overflow:visible}
+.petit-fil path{fill:none;stroke:var(--fil);stroke-width:var(--trait)}
 
 #grand-fil{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
 #fil-a,#fil-b{fill:none;stroke:var(--fil);stroke-width:var(--trait)}
@@ -99,7 +108,7 @@ body{font-size:18px}
 :root{--trait:5.5px}
 .tete-page>div{height:60px;gap:16px}.nom{font-size:18px}nav{flex-wrap:nowrap;gap:0 16px;white-space:nowrap}#mode{padding:0 14px}
 .epingle{padding-top:calc(60px + 28px)}
-nav a{display:none}nav a:nth-of-type(4){display:inline}
+nav a{display:none}nav a:nth-of-type(4),nav .retour{display:inline}nav .retour span{display:none}
 .ouverture,.rang,.lmnp,.moi,.contact,.projets,.promesses dl{grid-template-columns:minmax(0,1fr)}
 .rang.inverse .scene{order:0}
 .portrait{max-width:300px;margin:0 auto;width:100%}

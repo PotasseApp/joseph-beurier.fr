@@ -1,6 +1,13 @@
 from kit import *
 import math,re,pathlib
 ICI=pathlib.Path(__file__).parent
+# ---------- reglages du site
+BROUILLON=True        # True : les moteurs de recherche ignorent le site. Passer a False a la mise en ligne definitive.
+HEBERGEUR='github'    # 'github' maintenant, 'infomaniak' quand le site y sera.
+SIRET=''              # a remplir des l'immatriculation, avec ADRESSE et TELEPHONE
+ADRESSE=''
+TELEPHONE=''
+MISE_A_JOUR='25 décembre 2026'
 # ---------- trait tremble, cuit dans les coordonnees (pas de filtre a calculer)
 def br(x,y):return (2.0*math.sin(.047*x+.029*y+1.3)+1.1*math.sin(.021*x-.083*y+.4),2.0*math.sin(.041*y-.033*x+2.1)+1.1*math.sin(.079*x+.027*y+3.7))
 def tremble(d,k=.95):
@@ -175,7 +182,7 @@ corps=f'''
 <h2>C'est quoi, votre nœud ?</h2>
 <p class="chapo">Racontez-le-moi en deux lignes, même en vrac. Surtout en vrac.</p>
 <a data-n="fin" class="adresse" href="mailto:joseph.beurier@etik.com">joseph.beurier@etik.com</a>
-<p class="pied">Joseph Beurier, Sarthe, Mayenne et Doubs</p>
+<p class="pied">Joseph Beurier, Sarthe, Mayenne et Doubs<br><a href="mentions-legales.html">Mentions légales</a> <a href="confidentialite.html">Vos données</a></p>
 </div>
 <div class="portrait">{S(joseph('sourire','menton',dx=-6),'20 14 290 380','Joseph écoute, la main au menton')}</div>
 </div>
@@ -196,6 +203,7 @@ css=f''':root{{color-scheme:light;{vj}}}
 @media (prefers-color-scheme:dark){{:root:not([data-theme=light]){{color-scheme:dark;{vn}}}}}
 :root[data-theme=dark]{{color-scheme:dark;{vn}}}
 '''+open(ICI/'style-base.css').read()
+ROBOTS='<meta name="robots" content="noindex">\n' if BROUILLON else ''
 html=f'''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -204,15 +212,71 @@ html=f'''<!DOCTYPE html>
 <title>Joseph Beurier, un sac de nœuds, ça se dénoue</title>
 <meta name="description" content="J'aide les équipes et les bénévoles à démêler leur organisation, puis on construit ensemble l'outil qui va avec. Sarthe, Mayenne, Doubs.">
 <meta name="claude:search" content="Site personnel de Joseph Beurier. Un fil bleu se déroule au défilement, passe dans des mains, fait un nœud puis devient un outil. Personnages dessinés, mode nuit, présentation de la méthode, des projets et contact.">
-<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+{ROBOTS}<link rel="icon" href="images/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>{corps}<script src="fil.js"></script>
+<body>{corps}<script src="mode.js"></script><script src="fil.js"></script>
 </body>
 </html>
 '''
 O_=str(ICI.parent)+'/'
 open(O_+'index.html','w').write(html);open(O_+'style.css','w').write(css)
 open(O_+'images/icone.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -40 96 72"><path d="M-42 18 C-20 24 -4 18 0 10 C22 -6 26 -24 12 -28 C4 -30 0 -22 0 -18 C0 -22 -4 -30 -12 -28 C-26 -24 -22 -6 0 10 C4 18 20 24 42 18" fill="none" stroke="#1B3FBF" stroke-width="9" stroke-linecap="round"/></svg>')
-print(len(html))
+# ---------- pages legales
+MAIL='<a href="mailto:joseph.beurier@etik.com">joseph.beurier@etik.com</a>'
+HOTES={
+ 'github':("<p>GitHub, Inc.<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br>Téléphone : +1 877 448 4820<br>Site : github.com</p><p>C'est un hébergement provisoire, le temps de terminer le site.</p>",
+  """<p>GitHub, qui héberge ce site pour l'instant, enregistre l'adresse IP des visiteurs pour des raisons de sécurité. GitHub est une entreprise américaine. Je n'ai pas accès à ces informations. Tout est expliqué dans <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">sa politique de confidentialité</a>.</p>"""),
+ 'infomaniak':("<p>Infomaniak Network SA<br>Rue Eugène-Marziano 25, 1227 Les Acacias (Genève), Suisse<br>Téléphone : +41 22 820 35 40<br>Site : infomaniak.com</p>",
+  "<p>Comme tout hébergeur, Infomaniak garde des journaux techniques (adresse IP, date, page demandée) pour la sécurité du serveur, pendant 30 jours. L'entreprise est en Suisse, un pays reconnu par l'Union européenne comme protégeant les données de façon équivalente.</p>")}
+if SIRET:
+  assert ADRESSE and TELEPHONE,"Avec le SIRET, remplir aussi ADRESSE et TELEPHONE"
+  QUI=f"<p>Joseph Beurier, entrepreneur individuel (EI).<br>Adresse : {ADRESSE}<br>SIRET : {SIRET}<br>Téléphone : {TELEPHONE}<br>Email : {MAIL}</p>"
+else:
+  QUI=f"<p>Joseph Beurier.<br>Email : {MAIL}</p><p>Mon activité est en cours de création. Le statut, le numéro SIRET, l'adresse et le téléphone seront indiqués ici dès qu'elle sera enregistrée.</p>"
+def page(fichier,titre,desc,intro,parties):
+  blocs=''.join(f'<section><h2>{a}</h2>{b}</section>' for a,b in parties)
+  open(O_+fichier,'w').write(f'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titre}, Joseph Beurier</title>
+<meta name="description" content="{desc}">
+{ROBOTS}<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete-page"><div>
+<a class="nom" href="index.html">joseph-beurier.fr</a>
+<nav aria-label="Menu"><a class="retour" href="index.html">Retour<span> au site</span></a><button type="button" id="mode" aria-pressed="false">Nuit</button></nav>
+</div></header>
+<main id="contenu" class="texte">
+<h1>{titre}</h1>
+<svg class="petit-fil" viewBox="0 0 640 60" aria-hidden="true"><path d="M3 38 C70 28 120 48 190 40 C250 33 292 50 306 30 C316 14 292 4 284 20 C276 38 312 46 350 38 C430 22 520 46 637 32"/></svg>
+{intro}
+<p class="date">Mis à jour le {MISE_A_JOUR}</p>
+{blocs}
+<p class="pied"><a href="index.html">Retour au site</a> <a href="mentions-legales.html">Mentions légales</a> <a href="confidentialite.html">Vos données</a></p>
+</main>
+<script src="mode.js"></script>
+</body>
+</html>
+''')
+page('mentions-legales.html','Mentions légales',"Qui édite et qui héberge le site de Joseph Beurier.",'<p class="chapo">Qui est derrière ce site, et où il est rangé.</p>',[
+ ("Qui édite ce site",QUI+"<p>Directeur de la publication : Joseph Beurier.</p>"),
+ ("Qui héberge ce site",HOTES[HEBERGEUR][0]),
+ ("Textes, photo et dessins","<p>Vous pouvez citer de courts extraits de ce site en indiquant d'où ils viennent. Pour le reste, écrivez-moi avant de réutiliser quelque chose.</p><p>Les dessins ont été tracés par une IA à partir de mes idées. Les personnes dessinées sont inventées, sauf moi.</p><p>Polices : Young Serif et Atkinson Hyperlegible Next, sous licence libre SIL Open Font License.</p>"),
+ ("LMNP pas à pas","<p>L'application aide à remplir une déclaration. Je ne suis pas expert-comptable, et elle ne remplace pas un conseil professionnel.</p>"),
+ ("Vos données","<p>Tout est expliqué sur la page <a href=\"confidentialite.html\">Vos données</a>.</p>")])
+page('confidentialite.html','Vos données',"Ce que le site de Joseph Beurier recueille, pourquoi et pendant combien de temps.",'<p class="chapo">Pas de cookies, pas de publicité, pas de mesure d\'audience. Je reçois seulement ce que vous choisissez de m\'envoyer.</p>',[
+ ("Qui est responsable de vos données",f"<p>Joseph Beurier. Pour toute question : {MAIL}.</p>"),
+ ("Quand vous visitez le site","<p>De mon côté, je n'enregistre rien. Les polices et les images sont rangées avec le site, votre navigateur ne va rien chercher ailleurs.</p><p>Si vous appuyez sur le bouton « Nuit » ou « Jour », votre choix est gardé dans votre navigateur, et nulle part ailleurs.</p>"+HOTES[HEBERGEUR][1]),
+ ("Quand vous m'écrivez","<p>Je reçois ce que vous mettez dans votre message : votre nom, votre adresse email, le nom de votre structure, ce que vous me racontez.</p><ul><li><strong>Pourquoi :</strong> vous répondre et préparer notre échange.</li><li><strong>Sur quelle base :</strong> votre demande, avant un éventuel devis.</li><li><strong>Combien de temps :</strong> trois ans après notre dernier échange s'il n'y a pas de suite, puis je supprime.</li></ul>"),
+ ("Si nous travaillons ensemble","<p>Les données de votre équipe, de vos bénévoles ou de votre public restent les vôtres. On n'utilise que ce qui est utile, et on peut travailler sur des exemples inventés. Le devis précise où elles sont rangées et qui y a accès. Je ne les réutilise pas et je ne les montre pas sans votre accord.</p>"),
+ ("Qui d'autre y a accès","<p>Personne à part moi, et les services qui font fonctionner le site et ma messagerie. Rien n'est vendu ni donné.</p>"),
+ ("Vos droits",f"<p>Vous pouvez demander à voir vos données, à les corriger, à les supprimer ou à les récupérer. Vous pouvez aussi en limiter l'usage ou vous y opposer. Écrivez à {MAIL}, je réponds sous un mois au plus tard.</p><p>Si ma réponse ne vous convient pas, vous pouvez vous adresser à la CNIL, sur <a href=\"https://www.cnil.fr\">cnil.fr</a>.</p>"),
+ ("Si cette page change","<p>La nouvelle version sera ici, avec sa date en haut.</p>")])
+print('ok')
