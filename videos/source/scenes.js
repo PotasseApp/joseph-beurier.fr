@@ -143,7 +143,7 @@ function s6(t){const a=37.0;fond(NU);cam([560,k(t,[[a,960],[42.6,1010]]),k(t,[[a
   const co=new Path2D('M-60 1330 C200 1290 420 1340 620 1312 C800 1290 980 1330 1140 1300 L1140 2300 L-60 2300 Z');c.save();c.translate(0,-14);c.globalAlpha=.25;c.fillStyle='#0B1440';c.fill(co);c.restore();trait(co,12,I,motif(LI,'plaid',1.5));trait('M-60 1420 C200 1380 420 1430 620 1402 C800 1380 980 1420 1140 1390',8,ton(LI,.45));trait('M260 1500 C300 1640 250 1760 280 1900 M760 1480 C730 1600 780 1720 750 1900',7,ton(LI,.25));
   for(const g of[0,1])G(()=>ops(D.p.elle.main,'peau'),g?596:104,1335,g?-70:70,g?-3.8:3.8,3.8);
  });
- if(t>42.05){const u=E.in(cl((t-42.05)/.45));rond(842,960,u*1600,motif(VE,'mur',1.6),0);fil([[842,960],[900,760],[820,520],[900,-50]],16);}}
+ if(t>42.05){const u=E.in(cl((t-42.05)/.45));rond(842,960,u*1600,motif(VE,'mur',1.6),0);}}
 /* 7. Joseph */
 function decorJo(t){fenetre(90,250,330,430,VE,'#FFF1CC',()=>{const y=k(t,[[42.5,720],[46,420]]);const g=c.createRadialGradient(255,y,20,255,y,230);g.addColorStop(0,'rgba(255,201,60,.9)');g.addColorStop(1,'rgba(255,201,60,0)');c.fillStyle=g;c.fillRect(80,200,380,520);rond(255,y,52,Y,0);c.fillStyle=motif(mel(VE,B,.25),'mur',1);c.beginPath();c.ellipse(160,730,220,130,0,0,7);c.fill();c.fillStyle=motif(mel(VE,Y,.25),'mur',1);c.beginPath();c.ellipse(400,740,200,110,0,0,7);c.fill();});etagere(700,560,460,VE,5);plante(960,540,.62,VE,t);cadre(610,360,150,190,VE,()=>G(()=>fil([[-40,20],[-10,30],[14,0],[0,-24],[-14,0],[10,30],[40,20]],6,0),0,0),-4);}
 function s7(t){const a=42.5;fond(VE);
