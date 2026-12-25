@@ -5,7 +5,7 @@ Le site personnel de Joseph Beurier. Du HTML, du CSS et un peu de JavaScript, ri
 - `index.html` : les textes et les dessins
 - `style.css` : les couleurs, la mise en page, le mode nuit
 - `mentions-legales.html`, `confidentialite.html` : les pages légales
-- `mode.js` : le bouton Nuit / Jour
+- `mode.js` : le bouton lune / soleil
 - `fil.js` : le fil qui se déroule, la scène du nœud, le crayon
 - `images/`, `polices/` : tout est hébergé ici, rien n'est chargé ailleurs
 - `dessins/` : le code Python qui trace les personnages

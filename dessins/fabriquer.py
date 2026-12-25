@@ -1,6 +1,10 @@
 from kit import *
 import math,re,pathlib
 ICI=pathlib.Path(__file__).parent
+# ---------- le bouton jour / nuit : une lune le jour, un soleil la nuit
+BOUTON_MODE=('<button type="button" id="mode" aria-label="Passer en mode nuit">'
+ '<svg class="lune" viewBox="0 0 32 32" aria-hidden="true"><path d="M20.4 4.6 C13.2 4.2 6 9 5.6 16.6 C5.4 23.8 11.4 28.2 17.8 27.4 C22.2 26.9 25.6 24.2 27 20.6 C22.6 22.4 17.4 20.8 15.6 16.4 C13.8 12 16 7.2 20.4 4.6 Z"/></svg>'
+ '<svg class="soleil" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.2 9.6 C20 9.5 22.6 12.4 22.5 16.1 C22.4 19.8 19.8 22.5 16 22.4 C12.2 22.3 9.5 19.7 9.6 15.9 C9.7 12.3 12.4 9.7 16.2 9.6 Z"/><path d="M16 2.6 L16.2 5.6 M25.6 6.6 L23.4 8.8 M29.4 16 L26.5 16.2 M25.5 25.6 L23.3 23.3 M16 29.4 L15.9 26.4 M6.5 25.5 L8.7 23.4 M2.6 16.1 L5.5 16 M6.6 6.5 L8.8 8.7"/></svg></button>')
 # ---------- reglages du site
 BROUILLON=True        # True : les moteurs de recherche ignorent le site. Passer a False a la mise en ligne definitive.
 HEBERGEUR='github'    # 'github' maintenant, 'infomaniak' quand le site y sera.
@@ -80,7 +84,7 @@ corps=f'''
 <header class="tete-page"><div>
 <a class="nom" href="#haut">joseph-beurier.fr</a>
 <nav aria-label="Menu"><a href="#travail">Comment je m'y prends</a><a class="projets-lien" href="#fait">Mes projets</a><a href="#moi">Qui je suis</a><a href="#ecrire"><strong>M'écrire</strong></a>
-<button type="button" id="mode" aria-pressed="false">Nuit</button></nav>
+{BOUTON_MODE}</nav>
 </div></header>
 <main id="contenu">
 <section id="haut" class="ouverture">
@@ -256,7 +260,7 @@ def page(fichier,titre,desc,intro,parties):
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header class="tete-page"><div>
 <a class="nom" href="index.html">joseph-beurier.fr</a>
-<nav aria-label="Menu"><a class="retour" href="index.html">Retour<span> au site</span></a><button type="button" id="mode" aria-pressed="false">Nuit</button></nav>
+<nav aria-label="Menu"><a class="retour" href="index.html">Retour<span> au site</span></a>{BOUTON_MODE}</nav>
 </div></header>
 <main id="contenu" class="texte">
 <h1>{titre}</h1>
@@ -278,7 +282,7 @@ page('mentions-legales.html','Mentions légales',"Qui édite et qui héberge le 
  ("Vos données","<p>Tout est expliqué sur la page <a href=\"confidentialite.html\">Vos données</a>.</p>")])
 page('confidentialite.html','Vos données',"Ce que le site de Joseph Beurier recueille, pourquoi et pendant combien de temps.",'<p class="chapo">Pas de cookies, pas de publicité, pas de mesure d\'audience. Je reçois seulement ce que vous choisissez de m\'envoyer.</p>',[
  ("Qui est responsable de vos données",f"<p>Joseph Beurier. Pour toute question : {MAIL}.</p>"),
- ("Quand vous visitez le site","<p>De mon côté, je n'enregistre rien. Les polices et les images sont rangées avec le site, votre navigateur ne va rien chercher ailleurs.</p><p>Si vous appuyez sur le bouton « Nuit » ou « Jour », votre choix est gardé dans votre navigateur, et nulle part ailleurs.</p>"+HOTES[HEBERGEUR][1]),
+ ("Quand vous visitez le site","<p>De mon côté, je n'enregistre rien. Les polices et les images sont rangées avec le site, votre navigateur ne va rien chercher ailleurs.</p><p>Si vous appuyez sur la lune ou le soleil, en haut de la page, votre choix est gardé dans votre navigateur, et nulle part ailleurs.</p>"+HOTES[HEBERGEUR][1]),
  ("Quand vous m'écrivez","<p>Je reçois ce que vous mettez dans votre message : votre nom, votre adresse email, le nom de votre structure, ce que vous me racontez.</p><ul><li><strong>Pourquoi :</strong> vous répondre et préparer notre échange.</li><li><strong>Sur quelle base :</strong> votre demande, avant un éventuel devis.</li><li><strong>Combien de temps :</strong> trois ans après notre dernier échange s'il n'y a pas de suite, puis je supprime.</li></ul>"),
  ("Si nous travaillons ensemble","<p>Les données de votre équipe, de vos bénévoles ou de votre public restent les vôtres. On n'utilise que ce qui est utile, et on peut travailler sur des exemples inventés. Le devis précise où elles sont rangées et qui y a accès. Je ne les réutilise pas et je ne les montre pas sans votre accord.</p>"),
  ("Qui d'autre y a accès","<p>Personne à part moi, et les services qui font fonctionner le site et ma messagerie. Rien n'est vendu ni donné.</p>"),
