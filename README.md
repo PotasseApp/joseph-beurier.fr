@@ -24,3 +24,8 @@ En haut de `dessins/fabriquer.py`, puis relancer la commande :
 - `BROUILLON=False` pour que les moteurs de recherche voient le site
 - `HEBERGEUR='infomaniak'` quand le site est chez Infomaniak
 - `SIRET`, `ADRESSE` et `TELEPHONE` dès que l'activité est enregistrée
+
+## Supports imprimés
+`imprimes/` : cartes de visite, flyers, cartes postales et affiches, en PDF à taille réelle.
+La page `imprimes/index.html` les montre tous. Le code qui les fabrique est dans `imprimes/source/`.
+Le téléphone n'est pas dans le dépôt : pour l'avoir sur les cartes, l'écrire dans `imprimes/source/telephone.txt` puis lancer `python3 imprimes/source/fabriquer.py`.
