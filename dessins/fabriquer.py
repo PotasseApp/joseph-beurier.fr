@@ -67,7 +67,7 @@ def acteur(f,x,cl):
 X=[30,312,594,876]  # à garder identique dans fil.js
 A=[acteur(gens('accueil',objet='',moods=hum,mains=2,dx=5,tilt=0),X[0],'a0'),acteur(gens('affaires',objet='',moods=hum,mains=2,dx=5),X[1],'a1'),
    acteur(gens('planete',objet='',moods=hum,mains=2,dx=0,tilt=0),X[2],'a2'),acteur(joseph(pose='tient',objet='x',moods=hum,mains=2,dx=-5),X[3],'a3')]
-COLERE=f'<g class="colere" transform="translate({X[2]-640} 0)">'+P('M728 44 C716 30 736 22 724 6 M790 34 C780 18 802 12 792 -6 M850 44 C840 30 862 22 852 8',s='#E0432F',w=5)+P('M700 78 L682 66 M880 78 L898 66',s='#E0432F',w=5)+'</g>'
+COLERE=f'<g transform="translate({X[2]-640} 0)"><g class="colere">'+P('M728 44 C716 30 736 22 724 6 M790 34 C780 18 802 12 792 -6 M850 44 C840 30 862 22 852 8',s='#E0432F',w=5)+P('M700 78 L682 66 M880 78 L898 66',s='#E0432F',w=5)+'</g></g>'
 JOUES=f'<g class="joues" transform="translate({X[2]-640} 0)"><circle cx="766" cy="152" r="8" fill="#FF7F6B"/><circle cx="815" cy="152" r="8" fill="#FF7F6B"/></g>'
 XJ=X[3]
 CASES=f'<g class="cases">'+F(f'M{XJ+72} 248 L{XJ+230} 246 L{XJ+232} 366 L{XJ+70} 368 Z',W)+re_(XJ+72,248,158,30,C)+re_(XJ+84,292,62,28,Y)+re_(XJ+156,291,62,28,'#4A5478')+re_(XJ+84,330,62,28,VE)+re_(XJ+156,329,62,28,R)+'</g>'
