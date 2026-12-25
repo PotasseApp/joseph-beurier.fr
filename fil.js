@@ -122,11 +122,15 @@
     const M = coeur.getScreenCTM(), b = document.body.getBoundingClientRect(), Lc = coeur.getTotalLength(), pc = [];
     for (let i = 0; i <= 60; i++) { const q = coeur.getPointAtLength(Lc * i / 60), r = new DOMPoint(q.x, q.y).matrixTransform(M); pc.push([r.x - b.left, r.y - b.top, 0]); }
     let dc = 0; for (let i = 1; i < pc.length; i++) dc += Math.hypot(pc[i][0] - pc[i - 1][0], pc[i][1] - pc[i - 1][1]);
-    const [cx, cy] = pc[60], u = M.a, o = mesurer($('.ouverture')), bas = o.y + o.h, droite = etroit ? W - 20 : cx + 62 * u;
+    const [cx, cy] = pc[60], u = M.a, v = M.d, o = mesurer($('.ouverture')), bas = o.y + o.h, droite = cx + 62 * u;
     A = new Fil($('#fil-a'), [...pc,
-      [cx + 9 * u, cy - 1 * u, 3], [cx + 24 * u, cy + 1 * u, 14], [(cx + 24 * u + droite) / 2, cy + 14 * u, 26], [droite, cy + (etroit ? 74 : 58) * u, 30], ...(etroit ? [[W - 11, cy + 130 * u, 26], [W - 11, bas - 112, 22]] : [[droite - 8 * u, cy + 116 * u, 30]]),
-      [W * (etroit ? 0.74 : 0.66), bas - (etroit ? 52 : 66), 34], [W * 0.46, bas - 92, 34], [W * 0.26, bas - 66, 34], ...(etroit ? [] : [[G.xg + 60, bas - 78, 30]]), [G.xg, bas - 20, 26], [G.xg, h.y - 60 > bas - 10 ? h.y - 60 : bas + 4, 8], [G.xg, h.y + 24, 0]], etroit ? 0.5 : 1, dc);
+      [cx + 9 * u, cy - v, 3], [cx + 24 * u, cy + v, 14],
+      /* sur téléphone, Joseph est retourné : le fil sort à gauche, longe le bord, puis fait un aller-retour sous le texte */
+      ...(etroit ? [[(cx + 24 * u + 11) / 2, cy + 14 * v, 22], [14, cy + 62 * v, 26], [11, cy + 130 * v, 26], [11, bas - 116, 22], [W * 0.16, bas - 82, 22], [W * 0.42, bas - 88, 26], [W * 0.7, bas - 80, 22], [W * 0.76, bas - 58, 14], [W * 0.62, bas - 42, 20], [W * 0.38, bas - 48, 24], [G.xg + 40, bas - 45, 22], [G.xg + 8, bas - 28, 22]]
+        : [[(cx + 24 * u + droite) / 2, cy + 14 * v, 26], [droite, cy + 58 * v, 30], [droite - 8 * u, cy + 116 * v, 30], [W * 0.66, bas - 66, 34], [W * 0.46, bas - 92, 34], [W * 0.26, bas - 66, 34], [G.xg + 60, bas - 78, 30]]), [G.xg, bas + (etroit ? 2 : -20), etroit ? 20 : 26], [G.xg, h.y - 60 > bas - 10 ? h.y - 60 : bas + (etroit ? 12 : 4), etroit ? 14 : 8], [G.xg, h.y + 24, 0]], etroit ? 0.5 : 1, dc);
     A.fin = A.L;
+    /* sur téléphone, le crayon attend contre Joseph tant qu'on n'a pas défilé : il ne cache ni le film ni le texte */
+    G.repos = etroit ? cy + 52 * v : 1e9;
 
     /* 2. après la scène, le fil reprend exactement où il en était */
     const p = [[G.xd, h.y + h.h - 1, 0], [G.xd, h.y + h.h + 14, 8]], sols = [], n = [...document.querySelectorAll('[data-n]')].map(mesurer);
@@ -178,9 +182,9 @@
     G.crayon = 1 / G.k;
     humeurs = []; dernier = null;
 
-    /* sur l'accueil, le bouton flottant se place devant Joseph, sous le cœur */
+    /* sur l'accueil, le bouton flottant se place devant Joseph, sous le cœur ; sur téléphone il reste en bas, pour laisser le texte libre */
     const j = mesurer($('.ouverture .portrait')), bh = flottant.offsetHeight, fb = parseFloat(getComputedStyle(flottant).bottom);
-    flottant.style.setProperty('--lever', Math.max(0, innerHeight - fb - bh / 2 - (j.y + j.h * 0.83)).toFixed(0) + 'px');
+    flottant.style.setProperty('--lever', etroit ? '0px' : Math.max(0, innerHeight - fb - bh / 2 - (j.y + j.h * 0.83)).toFixed(0) + 'px');
   }
 
   /* ---------- la scène : le nœud passe de main en main ---------- */
@@ -282,7 +286,7 @@
     /* 1. ouverture : le cœur se dessine tout seul, la suite vient en défilant */
     if (intro < 1 && A.p[0][1] < y + innerHeight * 0.92) intro = calme ? 1 : Math.min(1, intro + dt / 1500);
     intro = Math.max(intro, borne((ys + 0.64 * H - A.p[0][1]) / 260) * (ys > 40 ? 1 : 0));
-    const la = calme ? A.L : A.longueur(ys + 0.64 * H), i = doux(intro);
+    const la = calme ? A.L : A.longueur(Math.min(ys + 0.64 * H, G.repos + 2.4 * ys)), i = doux(intro);
     A.tracer(intro < 1 ? la * i : la);
 
     /* 2. la scène */

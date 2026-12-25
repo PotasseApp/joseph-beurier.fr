@@ -58,6 +58,8 @@ moi=joseph('grand','salut',imp='coeur',dx=-5,tilt=-3)
 s_=1.15
 HERO=S(moi,'0 14 330 380','Joseph, chignon et tee-shirt blanc avec un cœur bleu, fait signe de la main')
 i_=HERO.index('stroke="var(--c1B3FBF)"');HERO=HERO[:i_]+'id="coeur" '+HERO[i_:]
+# sur telephone, le dessin est retourne (style : .miroir) pour que le texte longe la silhouette
+i_=HERO.index('>',HERO.index('<svg'))+1;HERO=HERO[:i_]+'<g class="miroir">'+HERO[i_:].replace('</svg>','</g></svg>')
 CR_='<g class="corps-crayon"><path d="M0 0 L-8 -21 L-8 -74 C-8 -78 8 -78 8 -74 L8 -21 Z" fill="var(--cFFC93C)" stroke="var(--c1E1B2B)" stroke-width="2.6"/><path d="M0 0 L-8 -21 C-5 -24 -3 -19 0 -22 C3 -19 5 -24 8 -21 Z" fill="var(--cFFFFFF)" stroke="var(--c1E1B2B)" stroke-width="2.6"/><path d="M-2.6 -24 L-2.6 -64" stroke="var(--c1E1B2B)" stroke-width="1.6" fill="none"/><path d="M-8 -66 L8 -66 L8 -77 C8 -84 -8 -84 -8 -77 Z" fill="var(--cFF9A86)" stroke="var(--c1E1B2B)" stroke-width="2.6"/><path d="M0 1 L-3 -8 L3 -8 Z" fill="var(--fil)" stroke="var(--fil)" stroke-width="2"/></g>'
 CRAYON='<g id="crayon">'+CR_+'</g>'
 # ---------- la scene du noeud
@@ -88,12 +90,10 @@ corps=f'''
 </div></header>
 <main id="contenu">
 <section id="haut" class="ouverture">
-<div class="titre">
 <h1>Et si on prenait ça par le bon bout ?</h1>
-<p class="chapo">Je m'appelle Joseph. Dans les associations, les lieux d'accueil et de soin, j'aide les équipes qui s'occupent des autres à démêler leur organisation.</p>
-</div>
-<a class="voir" href="videos/deux-minutes.mp4"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27.5"/><path d="M24.5 19.6 C24.5 17.8 26.3 16.8 27.8 17.8 L42 27.6 C43.4 28.6 43.4 30.6 42 31.6 L27.8 42.2 C26.3 43.2 24.5 42.2 24.5 40.4 Z"/></svg><span><strong>Vous avez deux minutes ?</strong> <span class="lien"><span class="plus">Regarder le film, </span>1 min 15</span></span></a>
 <div class="portrait">{HERO}</div>
+<p class="chapo">Je m'appelle Joseph. Dans les associations, les lieux d'accueil et de soin, j'aide les équipes qui s'occupent des autres à démêler leur organisation.</p>
+<a class="voir" href="videos/deux-minutes.mp4"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27.5"/><path d="M24.5 19.6 C24.5 17.8 26.3 16.8 27.8 17.8 L42 27.6 C43.4 28.6 43.4 30.6 42 31.6 L27.8 42.2 C26.3 43.2 24.5 42.2 24.5 40.4 Z"/></svg><span><strong>Vous avez deux minutes ?</strong> <span class="lien">Regarder le film</span></span></a>
 <div class="suite">
 <p>Vous avez des bénévoles, des plannings et beaucoup de bonne volonté. Et quelque part au milieu, un nœud. On regarde d'où il vient, puis on construit ensemble l'outil qui va avec.</p>
 </div>
