@@ -174,7 +174,7 @@
   const acteurs = [0, 1, 2, 3].map((i) => scene.querySelectorAll('.a' + i));
   const X = [30, 335, 640, 945], K = 150, Y0 = 313;
   /* [avancement, position du nœud, taille] */
-  const etapes = [[0, 180, 70], [0.2, 180, 68], [0.28, 485, 60], [0.36, 485, 54], [0.43, 790, 46], [0.47, 790, 30], [0.6, 790, 27], [0.68, 1095, 42], [0.74, 1095, 66], [1, 1095, 66]];
+  const etapes = [[0, 180, 70], [0.16, 180, 68], [0.25, 485, 58], [0.27, 485, 56], [0.35, 790, 46], [0.4, 790, 30], [0.53, 790, 27], [0.62, 1095, 42], [0.68, 1095, 66], [1, 1095, 66]];
   const lire = (p, k) => { for (let i = 1; i < etapes.length; i++) if (p <= etapes[i][0]) { const a = etapes[i - 1], b = etapes[i]; return a[k] + (b[k] - a[k]) * phase(p, a[0], b[0]); } return etapes[etapes.length - 1][k]; };
   const OUTIL = (() => {
     const q = [[985, 316], [1015, 312], [1017, 248], [1175, 246], [1177, 366], [1015, 368], [1016, 278], [1176, 276], [1176, 312], [1205, 316]], d = [0];
@@ -197,7 +197,7 @@
 
   /* s : pixels parcourus depuis l'entrée du fil dans la scène ; apres : pixels défilés après la fin de l'épingle */
   function jouer(p, t, s, apres) {
-    const kx = lire(p, 1), r = lire(p, 2), ouvre = phase(p, 0.74, 0.83), outil = phase(p, 0.85, 0.92), rage = p > 0.45 && p < 0.61;
+    const kx = lire(p, 1), r = lire(p, 2), ouvre = phase(p, 0.68, 0.78), outil = phase(p, 0.79, 0.87), rage = p > 0.38 && p < 0.54;
     const tremble = rage && !calme ? Math.sin(t / 23) * 3 : 0, mou = rage ? 0 : 7;
     let pts = G.arrivee.slice(0, -1);
     const la = long(pts);
@@ -212,10 +212,10 @@
     /* arrivée : le crayon descend, puis gribouille le nœud */
     const su = s / G.k;
     if (su < la) { pts = su > 0 ? couper(pts, su) : []; bout = su > 0; }
-    else { const g = (s - la * G.k) / (G.H * 0.55); if (g < 1) { const tot = long(pts); pts = couper(pts, la + (tot - la) * (0.35 * g + 0.65 * g * g * (3 - 2 * g))); bout = true; } }
+    else { const g = (s - la * G.k) / (G.H * 0.24); if (g < 1) { const tot = long(pts); pts = couper(pts, la + (tot - la) * (0.35 * g + 0.65 * g * g * (3 - 2 * g))); bout = true; } }
     /* départ : le fil ressort de l'outil et file vers la suite */
-    if (p > 0.92) {
-      const ld = long(G.depart), lh = ld - G.lv / G.k, l = lh * borne((p - 0.92) / 0.08) + apres / G.k;
+    if (p > 0.87) {
+      const ld = long(G.depart), lh = ld - G.lv / G.k, l = lh * borne((p - 0.87) / 0.13) + apres / G.k;
       const q = couper(G.depart, l); pts = pts.concat(q.slice(1)); bout = l < ld - 0.5;
     }
     let d = '';
@@ -226,13 +226,13 @@
     }
     noeud.setAttribute('d', d); halo.setAttribute('d', d);
 
-    humeur(0, p < 0.04 ? 'sourire' : p < 0.2 ? 'pense' : p < 0.43 ? 'inquiet' : p < 0.61 ? 'surpris' : p < 0.74 ? 'inquiet' : p < 0.86 ? 'sourire' : 'grand');
-    humeur(1, p < 0.22 ? 'sourire' : p < 0.4 ? 'inquiet' : p < 0.61 ? 'surpris' : p < 0.74 ? 'pense' : p < 0.86 ? 'sourire' : 'grand');
-    humeur(2, p < 0.38 ? 'sourire' : p < 0.45 ? 'agace' : rage ? 'crie' : p < 0.74 ? 'surpris' : p < 0.86 ? 'sourire' : 'grand');
-    humeur(3, p < 0.45 ? 'sourire' : p < 0.61 ? 'surpris' : p < 0.78 ? 'pense' : p < 0.86 ? 'sourire' : 'grand');
-    acteurs.forEach((g, i) => { const on = i === 0 ? su > la * 0.86 : i === 3 ? p > 0.6 : kx > X[i] + 40; g.forEach((e) => e.classList.toggle('eteint', !on)); });
-    scene.classList.toggle('fache', rage); scene.classList.toggle('outil', p > 0.9);
-    const ici = p < 0.22 ? 0 : p < 0.41 ? 1 : p < 0.61 ? 2 : p < 0.84 ? 3 : 4;
+    humeur(0, p < 0.03 ? 'sourire' : p < 0.16 ? 'pense' : p < 0.36 ? 'inquiet' : p < 0.54 ? 'surpris' : p < 0.68 ? 'inquiet' : p < 0.81 ? 'sourire' : 'grand');
+    humeur(1, p < 0.18 ? 'sourire' : p < 0.34 ? 'inquiet' : p < 0.54 ? 'surpris' : p < 0.68 ? 'pense' : p < 0.81 ? 'sourire' : 'grand');
+    humeur(2, p < 0.3 ? 'sourire' : p < 0.38 ? 'agace' : rage ? 'crie' : p < 0.68 ? 'surpris' : p < 0.81 ? 'sourire' : 'grand');
+    humeur(3, p < 0.38 ? 'sourire' : p < 0.54 ? 'surpris' : p < 0.73 ? 'pense' : p < 0.81 ? 'sourire' : 'grand');
+    acteurs.forEach((g, i) => { const on = i === 0 ? su > la * 0.86 : i === 3 ? p > 0.53 : kx > X[i] + 40; g.forEach((e) => e.classList.toggle('eteint', !on)); });
+    scene.classList.toggle('fache', rage); scene.classList.toggle('outil', p > 0.85);
+    const ici = p < 0.17 ? 0 : p < 0.55 ? 1 : p < 0.78 ? 2 : 3;
     recits.forEach((e, i) => e.classList.toggle('ici', i === ici));
     vue(borne(kx - 210, 0, 860));
     return bout && pts.length > 1 ? pts[pts.length - 1] : null;

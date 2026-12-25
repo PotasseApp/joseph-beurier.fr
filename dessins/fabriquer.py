@@ -78,7 +78,7 @@ def scene(k,l):return f'<div class="scene" data-n="sol">{S(sg(SIT[k]),f"0 {HAUT.
 def rang(k,l,t,txt,inv=0):return f'<article class="rang{" inverse" if inv else ""}">{scene(k,l)}<div class="mots"><h3>{t}</h3>{txt}</div></article>'
 P_=lambda *a:''.join(f'<p>{x}</p>' for x in a)
 PASSE='<div class="passe" data-n="passe" aria-hidden="true"></div>'
-def proj(k,l,t,a,b):return f'<li><div class="scene" data-n="sol">{S(gens(k),"-10 20 320 380",l)}</div><h3>{t}</h3><dl><dt>Le nœud</dt><dd>{a}</dd><dt>Une fois dénoué</dt><dd>{b}</dd></dl></li>'
+def proj(k,l,t,a,b,alt):return f'<li><div class="scene" data-n="sol">{S(gens(k),"-10 20 320 380",l)}</div><h3>{t}</h3><dl><dt>Le nœud</dt><dd>{a}</dd><dt>Une fois dénoué</dt><dd>{b}</dd></dl><img src="images/ecran-{k}.webp" width="960" height="720" loading="lazy" alt="{alt}"></li>'
 corps=f'''
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header class="tete-page"><div>
@@ -90,7 +90,7 @@ corps=f'''
 <section id="haut" class="ouverture">
 <div class="titre">
 <h1>Un sac de nœuds, ça se dénoue</h1>
-<p class="chapo">Je m'appelle Joseph. J'aide les équipes à démêler leur organisation, puis on construit ensemble l'outil qui va avec.</p>
+<p class="chapo">Je m'appelle Joseph. J'aide les associations, les lieux d'accueil et les équipes de soin à démêler leur organisation, puis on construit l'outil qui va avec.</p>
 </div>
 <div class="portrait">{HERO}</div>
 <div class="suite">
@@ -103,8 +103,7 @@ corps=f'''
 <div class="epingle">
 <div class="recits" aria-live="off">
 <div class="recit"><h2>Un jour, un nœud arrive</h2><p>Une liste de plus, un changement de dernière minute. Rien de grave. On le prend, on se dit qu'on verra plus tard.</p></div>
-<div class="recit"><h2>On le passe au suivant</h2><p>Chacun fait de son mieux avec ce qu'il a. Un fichier par-ci, un message par-là. Le nœud change de mains, il ne se défait pas.</p></div>
-<div class="recit"><h2>Quelqu'un tire dessus</h2><p>Forcément. Et plus on tire, plus il se serre. Ce n'est pas elle le problème, c'est le nœud.</p></div>
+<div class="recit"><h2>Il passe de main en main</h2><p>Un fichier par-ci, un message par-là, chacun fait de son mieux. Puis quelqu'un tire dessus, et il se serre. Ce n'est pas elle le problème, c'est le nœud.</p></div>
 <div class="recit"><h2>On s'arrête et on regarde</h2><p>Je ne tire pas. Je demande d'où vient le fil, qui le tient, et à quoi il sert. On cherche le bon bout ensemble.</p></div>
 <div class="recit"><h2>Le même fil devient l'outil</h2><p>Une fois dénoué, il relie les gens. Il n'y a plus qu'à le mettre en forme : un planning, une liste, une appli. Ce dont vous avez besoin, pas plus.</p></div>
 </div>
@@ -116,7 +115,7 @@ corps=f'''
 <div class="large">
 <div data-n="entree" aria-hidden="true"></div>
 <h2>Vous avez sûrement le vôtre</h2>
-<p class="chapo">Les nœuds se ressemblent d'une équipe à l'autre. En voici trois que je croise souvent.</p>
+<p class="chapo">Association, festival, gîte, foyer, mairie : d'une équipe à l'autre, les nœuds se ressemblent. En voici trois que je croise souvent.</p>
 {rang('seule','Une personne au téléphone, tous les fils arrivent sur elle','Tout passe par une seule personne',P_("Elle sait qui arrive, qui part, où est la clé et pourquoi la case est orange. Quand elle est là, tout roule.","Quand elle part en vacances, plus rien n'avance. Et elle n'ose plus partir en vacances."))}
 {PASSE}
 {rang('versions','Une directrice perdue devant quatre feuilles','Il existe quatre versions du planning',P_("La bonne, c'est « final 2 ». Enfin, normalement. Celle qui est affichée dans le couloir date de mardi.","Personne n'a mal travaillé. Chacun a juste corrigé la sienne."),1)}
@@ -144,14 +143,15 @@ corps=f'''
 <h2>Ce qu'on a dénoué</h2>
 <p class="chapo">Trois outils nés dans un centre d'accueil, utilisés tous les jours.</p>
 <ul class="projets">
-{proj('coord','Un coordinateur tient un planning','Les bénévoles',"La coordinatrice accueille plus de 500 bénévoles par an. Au moindre changement, tout était à refaire.","Inscriptions, planning et présences au même endroit. Elle a retrouvé du temps pour les gens.")}
-{proj('cuisine','Une cuisinière tient une marmite','La cuisine',"650 repas par semaine en moyenne, avec les recettes d'un côté et les commandes de l'autre.","De la recette au menu, puis à la commande et au stock. La cuisine cuisine.")}
-{proj('festival','Un animateur tient un micro','Le festival',"250 participants, des navettes, des badges, des courriers, et tout à réinventer chaque année.","Un seul endroit pour préparer, une appli pour les participants. L'an prochain, on repart de là.")}
+{proj('coord','Un coordinateur tient un planning','Les bénévoles',"La coordinatrice accueille plus de 500 bénévoles par an. Au moindre changement, tout était à refaire.","Inscriptions, planning et présences au même endroit. Elle ne remplit plus de cases pour rien, et elle est de nouveau disponible pour les gens.","L'écran de la coordinatrice : les demandes à traiter et les places à remplir dans la semaine")}
+{proj('cuisine','Une cuisinière tient une marmite','La cuisine',"650 repas par semaine en moyenne, avec les recettes d'un côté et les commandes de l'autre.","De la recette au menu, puis à la commande et au stock. La cuisine cuisine.","L'écran de la cuisine : le menu de la semaine, repas par repas")}
+{proj('festival','Un animateur tient un micro','Le festival',"250 participants, des navettes, des badges, des courriers, et tout à réinventer chaque année.","Un seul endroit pour préparer, une appli pour les participants. L'an prochain, on repart de là.","L'écran du festival : la prochaine échéance, les navettes, les badges, les courriers et l'appli")}
 </ul>
+<p class="note">L'écran de la cuisine vient de la version de démonstration. Les deux autres sont redessinés. Les noms et les chiffres affichés sont inventés.</p>
 </div>
 {PASSE}
 <div class="large lmnp">
-<img src="images/lmnp-pas-a-pas.webp" width="1200" height="356" alt="LMNP pas à pas. Votre déclaration, sans faux pas.">
+<img src="images/lmnp-pas-a-pas.webp" width="1200" height="780" loading="lazy" alt="La page d'accueil de LMNP pas à pas : un immeuble, puis un chemin de marches qui mène aux étapes de la déclaration">
 <div><h3>Les nœuds administratifs aussi</h3><p>LMNP pas à pas aide un propriétaire à déclarer lui-même sa location meublée, question par question. Si un chiffre ne colle pas, l'appli le dit. Vos chiffres restent sur votre ordinateur.</p><p>Ouverture le 14 février 2027. Je ne suis pas expert-comptable : l'appli guide, elle ne remplace pas un conseil.</p></div>
 </div>
 </section>

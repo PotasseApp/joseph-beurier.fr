@@ -41,7 +41,7 @@ nav a{padding:10px 0}
 .bouton:hover{color:var(--sur-bouton);text-decoration:underline}
 
 /* l'histoire du noeud : la page descend, la scene reste */
-#histoire{height:600vh;position:relative}
+#histoire{height:400vh;position:relative}
 .epingle{position:sticky;top:0;height:100vh;height:100svh;min-height:440px;display:flex;flex-direction:column;justify-content:space-between;overflow-x:clip;padding-top:calc(70px + clamp(24px,6vh,72px))}
 /* les textes sont empiles : la zone prend la hauteur du plus long, le dessin occupe le reste */
 .recits{display:grid;max-width:1120px;width:100%;margin:0 auto;padding:0 24px;flex:none}
@@ -70,10 +70,13 @@ section>.large:first-child{padding-top:88px}
 .mots p{font-size:20px}
 .passe{height:170px}
 .projets{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px}
+.projets li{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}
 .projets h3{margin-top:28px}
 .projets dl{margin:12px 0 0}
 .projets dt,.promesses dt{font-weight:700}
-.projets dd{margin:0 0 14px}
+.projets dd{margin:0 0 14px;padding-right:14px}
+.projets img{width:100%;height:auto;display:block;border-radius:10px;margin-top:14px}
+.projets+.note{margin-top:28px;font-size:17px}
 .lmnp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;padding-bottom:88px}
 .lmnp img{width:100%;height:auto;display:block;border-radius:12px}
 .promesses dl{margin:40px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 72px}
@@ -128,11 +131,11 @@ html{scroll-padding-top:60px}nav a{display:none}nav .retour,nav .projets-lien{di
 .passe{height:104px}.passe+.rang{margin-top:8px}section>.large:first-child{padding-top:52px}
 .rang{margin-top:36px}.rang+.rang{margin-top:96px}.projets{gap:100px 0}.moi{row-gap:76px;padding-top:16px!important}
 /* la page de garde tient sur le premier ecran */
-.ouverture{padding:22px 24px 116px;gap:0}.titre,.suite{align-self:auto}.ouverture .portrait{grid-column:1;grid-row:auto;width:clamp(190px,calc((100svh - 278px)/1.15),320px);margin:10px auto 0}
+.ouverture{padding:22px 24px 116px;gap:0}.titre,.suite{align-self:auto}.ouverture .portrait{grid-column:1;grid-row:auto;width:clamp(170px,calc((100svh - 322px)/1.15),320px);margin:10px auto 0}
 .ouverture h1{font-size:clamp(33px,10.2vw,54px)}.ouverture .chapo{margin-top:12px;font-size:19px;line-height:1.4}
 .suite{padding:14px 6px 0 0}.suite .boutons{display:none}
 .bouton.flottant{display:inline-flex;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:4;min-height:52px;padding:0 24px;font-size:18px;transition:opacity .25s,visibility .25s}
 .flottant.cache{opacity:0;visibility:hidden}
-.lmnp{padding-bottom:40px}.pied{margin-top:48px}.contact>div:first-child{padding-bottom:16px}
+.projets li{display:block}.lmnp{padding-bottom:40px}.pied{margin-top:48px}.contact>div:first-child{padding-bottom:16px}
 }
 @media (max-width:345px){.tete-page>div{padding:0 14px;gap:8px}.nom{font-size:15px}nav{font-size:15px;gap:0 8px}}
