@@ -82,7 +82,7 @@ def proj(k,l,t,a,b):return f'<li><div class="scene" data-n="sol">{S(gens(k),"-10
 corps=f'''
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header class="tete-page"><div>
-<a class="nom" href="#haut">joseph-beurier.fr</a>
+<a class="nom" href="#haut">joseph-beurier<span class="fr">.fr</span></a>
 <nav aria-label="Menu"><a href="#travail">Comment je m'y prends</a><a class="projets-lien" href="#fait">Mes projets</a><a href="#moi">Qui je suis</a><a href="#ecrire"><strong>M'écrire</strong></a>
 {BOUTON_MODE}</nav>
 </div></header>
@@ -90,11 +90,11 @@ corps=f'''
 <section id="haut" class="ouverture">
 <h1>Et si on prenait ça par le bon bout ?</h1>
 <div class="portrait">{HERO}</div>
-<p class="chapo">Je m'ap&shy;pelle Joseph. Dans les asso&shy;cia&shy;tions, les lieux d'ac&shy;cueil et de soin, j'aide les équipes qui s'oc&shy;cupent des autres à dé&shy;mê&shy;ler leur orga&shy;ni&shy;sa&shy;tion.</p>
+<p class="chapo">Bonjour, moi c'est Joseph. Dans les associations, les lieux d'accueil et de soin, j'aide les équipes qui s'occupent des autres à démêler leur organisation.</p>
 <div class="suite">
-<p>Vous avez des bé&shy;né&shy;voles, des plan&shy;nings et beau&shy;coup de bonne volon&shy;té. Et quel&shy;que part au milieu, un nœud. On re&shy;garde d'où il vient, puis on cons&shy;truit en&shy;semble l'ou&shy;til qui va avec.</p>
+<p>Vous avez des bénévoles, des plannings et beaucoup de bonne volonté. Et quelque part au milieu, un nœud. On regarde d'où il vient, puis on construit ensemble l'outil qui va avec.</p>
 </div>
-<a class="voir" aria-label="Vous avez deux minutes ? Regarder le film" href="videos/deux-minutes.mp4"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27.5"/><path d="M24.5 19.6 C24.5 17.8 26.3 16.8 27.8 17.8 L42 27.6 C43.4 28.6 43.4 30.6 42 31.6 L27.8 42.2 C26.3 43.2 24.5 42.2 24.5 40.4 Z"/></svg><span><strong>Vous avez deux minutes ?</strong></span></a>
+<a class="voir" aria-label="Vous avez deux minutes ? Regarder le film" href="videos/deux-minutes.mp4"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27.5"/><path d="M24.5 19.6 C24.5 17.8 26.3 16.8 27.8 17.8 L42 27.6 C43.4 28.6 43.4 30.6 42 31.6 L27.8 42.2 C26.3 43.2 24.5 42.2 24.5 40.4 Z"/></svg><span><strong><span>Vous avez</span> <span>deux minutes ?</span></strong></span></a>
 </section>
 
 <section id="histoire" aria-label="L'histoire du nœud">
@@ -286,7 +286,7 @@ def page(fichier,titre,desc,intro,parties):
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header class="tete-page"><div>
-<a class="nom" href="index.html">joseph-beurier.fr</a>
+<a class="nom" href="index.html">joseph-beurier<span class="fr">.fr</span></a>
 <nav aria-label="Menu"><a class="retour" href="index.html">Retour<span> au site</span></a>{BOUTON_MODE}</nav>
 </div></header>
 <main id="contenu" class="texte">
@@ -331,7 +331,7 @@ open(O_+'404.html','w').write(f'''<!DOCTYPE html>
 </head>
 <body>
 <header class="tete-page"><div>
-<a class="nom" href="index.html">joseph-beurier.fr</a>
+<a class="nom" href="index.html">joseph-beurier<span class="fr">.fr</span></a>
 <nav aria-label="Menu"><a class="retour" href="index.html">Retour<span> au site</span></a>{BOUTON_MODE}</nav>
 </div></header>
 <main class="perdu">
@@ -351,6 +351,6 @@ v=lambda f:f+'?v='+hashlib.sha1(open(O_+f,'rb').read()).hexdigest()[:8]
 for f in('index.html','mentions-legales.html','confidentialite.html','404.html'):
   h=open(O_+f).read()
   h=re.sub(r' ([?!:;»])',chr(160)+r'\1',h).replace('« ','«'+chr(160))   # espaces insecables
-  for a in('style.css','mode.js','mot.js','film.js','texte.js','fil.js'):h=h.replace(f'"{a}"',f'"{v(a)}"')
+  for a in('style.css','mode.js','mot.js','film.js','texte.js','fil.js','videos/deux-minutes.mp4','videos/deux-minutes.vtt'):h=h.replace(f'"{a}"',f'"{v(a)}"')
   open(O_+f,'w').write(h)
 print('ok')
