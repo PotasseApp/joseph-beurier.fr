@@ -75,7 +75,7 @@ XJ=X[3]
 CASES=f'<g class="cases">'+F(f'M{XJ+72} 248 L{XJ+230} 246 L{XJ+232} 366 L{XJ+70} 368 Z',W)+re_(XJ+72,248,158,30,C)+re_(XJ+84,292,62,28,Y)+re_(XJ+156,291,62,28,'#4A5478')+re_(XJ+84,330,62,28,VE)+re_(XJ+156,329,62,28,R)+'</g>'
 SCENE=var_(f'<svg id="scene" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Un nœud bleu passe de main en main. Il se serre, une femme s’énerve, puis Joseph le dénoue et en fait un outil." viewBox="0 8 1211 394">{cuire("".join(a[0] for a in A)+COLERE)}{JOUES}{cuire(CASES)}<path id="noeud-halo"/><path id="noeud"/>{cuire("".join(a[1] for a in A))}<g id="crayon-scene">{CR_}</g></svg>')
 # blanc au-dessus de chaque dessin, retire pour ne pas laisser de vide
-HAUT={"versions":54,"quivient":14,"montre":88,"tourne":155}
+HAUT={"versions":54,"quivient":14,"montre":88,"tourne":155,"prix":155}
 def scene(k,l):return f'<div class="scene" data-n="sol">{S(sg(SIT[k]),f"0 {HAUT.get(k,0)} 480 {400-HAUT.get(k,0)}",l)}</div>'
 def rang(k,l,t,txt,inv=0):return f'<article class="rang{" inverse" if inv else ""}">{scene(k,l)}<div class="mots"><h3>{t}</h3>{txt}</div></article>'
 P_=lambda *a:''.join(f'<p>{x}</p>' for x in a)
@@ -157,9 +157,9 @@ corps=f'''
 </section>
 
 <section class="promesses">
-<div class="passe" data-n="aller" aria-hidden="true"></div>
 <div class="large">
 <h2>Ce que je vous promets</h2>
+{rang('prix',"Une dame tient un petit nœud, un homme en tient un énorme, et Joseph le mesure avec un mètre ruban",'Le prix, avant de commencer',P_("Il dépend de la taille du nœud, pas de celle de votre structure. Ranger un planning coûte bien moins cher que repenser toute une organisation.","Vous connaissez le prix avant de dire oui, et il ne bouge pas en route."))}
 <dl>
 <div><dt>Tout vous appartient</dt><dd>L'outil, les données et la notice. Rien ne s'arrête si je m'arrête.</dd></div>
 <div><dt>Ça reste entre nous</dt><dd>On l'écrit noir sur blanc. Je ne montre jamais votre projet sans votre accord.</dd></div>

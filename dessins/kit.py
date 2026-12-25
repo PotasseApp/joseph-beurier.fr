@@ -247,3 +247,19 @@ SIT['tourne']=T(gens('soignante'),-8,148,.62)+T(gens('fauteuil'),160,148,.62)+T(
 SIT['reunion']=_g('affaires',-14,148,.62,objet='',pose='ecarte',mood='grand',dx=5)+_g('jeune',152,148,.62,pose='menton',mood='ferme')+_g('technique',318,148,.62,pose='menton',mood='ferme',dx=-5)+GS+bulle(56,44,210,84,W,1)+P('M80 70 L240 69 M80 88 L236 87 M80 106 L190 105','none',I,3)+f'<text x="318" y="112" font-family="Young Serif, Georgia, serif" font-size="26" fill="{B}">zz</text><text x="352" y="86" font-family="Young Serif, Georgia, serif" font-size="34" fill="{B}">z</text>'
 SIT['cle']=_g('ecolo',-6,pose='ecarte',mood='surpris',dx=6)+_g('technique',246,pose='tel',mood='inquiet',dx=-5)+GS+bulle(160,10,150,66,W,0)+f'<text x="235" y="53" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="26" fill="{I}">La clé ?</text>'
 SIT['heure']=T(gens('feministe',pose='poing'),-14,148,.62)+T(gens('prof',objet='',pose='salut',mood='grand'),152,148,.62)+T(gens('turban',objet='',pose='salut',mood='grand'),318,148,.62)+GS+O(240,66,42,W)+fil('M240 66 L240 40 M240 66 L262 76',5)+P('M170 40 L186 48 M310 40 L294 48 M240 6 L240 14')
+# ---- le prix : un petit noeud, un gros noeud, et Joseph qui mesure avant de commencer
+def pelote(r,tours,seed):
+  k=[(150+math.cos(i*2.35+seed)*r*(.62+.42*math.sin(i*1.3)),304+math.sin(i*2.35+seed)*r*(.56+.42*math.cos(i*.9))) for i in (j*.42 for j in range(int(tours/.42)))];a,b=k[0],k[-1]
+  return fil(f'M58 318 C84 330 {a[0]-26:.0f} {a[1]+14:.0f} {a[0]:.0f} {a[1]:.0f}')+fil(f'M{b[0]:.0f} {b[1]:.0f} C{b[0]+26:.0f} {b[1]+14:.0f} 216 330 242 318')+fil(cr(k))
+def ruban(d,larg=13):return P(d,'none',I,larg+5)+P(d,'none',Y,larg)
+def graduations(p,larg=13):
+  o=''
+  for i in range(1,len(p)-1):
+    (x0,y0),(x,y),(x1,y1)=p[i-1],p[i],p[i+1];l=math.hypot(x1-x0,y1-y0) or 1;u,v=-(y1-y0)/l,(x1-x0)/l;h=larg*(.95 if i%3==0 else .5)
+    o+=f'M{x+u*larg/2:.1f} {y+v*larg/2:.1f} L{x+u*(larg/2-h):.1f} {y+v*(larg/2-h):.1f} '
+  return P(o.strip(),'none',I,1.8)
+def _courbe(a,b,c,d,n):return [tuple((1-t)**3*a[j]+3*(1-t)**2*t*b[j]+3*(1-t)*t*t*c[j]+t**3*d[j] for j in(0,1)) for t in(i/n for i in range(n+1))]
+_a,_b,_c,_d=(190,366),(226,394),(322,396),(368,342)
+SIT['prix']=(_g('ancienne',-8,148,.62,objet=pelote(19,9,3),mood='sourire',dx=6)+_g('technique',160,148,.62,objet=pelote(92,24,.6),mood='surpris',dx=5)
+ +ruban(f'M{_a[0]} {_a[1]} C{_b[0]} {_b[1]} {_c[0]} {_c[1]} {_d[0]} {_d[1]}')+graduations(_courbe(_a,_b,_c,_d,26))+P('M184 356 L195 361 L188 378 L177 373 Z','#4A5478')
+ +_g('jo',328,148,.62,objet=O(234,312,27,Y)+O(234,312,11,W),mood='pense',dx=-9)+GS)

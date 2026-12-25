@@ -106,7 +106,7 @@ section>.large:first-child{padding-top:88px}
 .projets dd{margin:0 0 14px;padding-right:14px}
 .lmnp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;padding-bottom:88px}
 .lmnp img{width:100%;height:auto;display:block;border-radius:12px}
-.promesses dl{margin:40px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 72px}
+.promesses dl{margin:96px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 72px}
 .promesses dt{font:400 27px/1.2 "Young Serif",Georgia,serif}
 .promesses dd{margin:8px 0 0;max-width:30em}
 .moi{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px 80px;align-items:center;padding-top:40px!important}
