@@ -110,7 +110,7 @@
     const er = epingle.getBoundingClientRect(), inv = (x, y) => { const p = new DOMPoint(x, y).matrixTransform(scene.getScreenCTM().inverse()); return [p.x, p.y]; };
     const px = (x) => new DOMPoint(x, 0).matrixTransform(scene.getScreenCTM()).x - document.body.getBoundingClientRect().left;
     vue(0); G.k = scene.getScreenCTM().a; G.haut = inv(0, er.top)[1]; G.xg = px(30);
-    vue(860); G.bas = inv(0, er.bottom)[1]; G.xd = px(1250);
+    vue(860); G.bas = inv(0, er.bottom)[1]; G.xd = etroit ? W - 12 : px(1250); G.xr = inv(G.xd + document.body.getBoundingClientRect().left, er.top)[0];
 
     /* 1. le cœur, puis le fil qui en sort */
     const M = coeur.getScreenCTM(), b = document.body.getBoundingClientRect(), Lc = coeur.getTotalLength(), pc = [];
@@ -163,7 +163,7 @@
     /* 3. dans la scène : l'arrivée et le départ du fil */
     const plat = (q) => suivre(q.map((v) => [v[0], v[1], 0]), 6);
     G.arrivee = plat([[30, G.haut - 2], [30, G.haut + 60], [30, 150], [29, 270], [36, 326], [58, 339], [80, 322], [96, 313], [122, 313]]);
-    G.depart = plat([[1205, 316], [1226, 322], [1244, 342], [1250, 372], [1250, Math.max(380, G.bas - 4)], [1250, Math.max(386, G.bas + 1)]]);
+    G.depart = plat([[1205, 316], [G.xr - 24, 322], [G.xr - 6, 342], [G.xr, 372], [G.xr, Math.max(380, G.bas - 4)], [G.xr, Math.max(386, G.bas + 1)]]);
     G.lv = Math.max(10, (G.bas - 372) * G.k);
     G.crayon = 1 / G.k;
     humeurs = []; dernier = null;
