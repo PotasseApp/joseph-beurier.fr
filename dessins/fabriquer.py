@@ -1,0 +1,218 @@
+from kit import *
+import math,re,pathlib
+ICI=pathlib.Path(__file__).parent
+# ---------- trait tremble, cuit dans les coordonnees (pas de filtre a calculer)
+def br(x,y):return (2.0*math.sin(.047*x+.029*y+1.3)+1.1*math.sin(.021*x-.083*y+.4),2.0*math.sin(.041*y-.033*x+2.1)+1.1*math.sin(.079*x+.027*y+3.7))
+def tremble(d,k=.95):
+  tk=re.findall(r'[MLCZ]|-?\d*\.?\d+',d)
+  if re.search(r'[a-zABDEFGHIJKNOPQRSTUVWXY]',d):raise ValueError(d[:60])
+  o=[];i=0;c=None;p=q0=(0,0)
+  D=lambda x,y:'%.1f %.1f'%(x+k*br(x,y)[0],y+k*br(x,y)[1])
+  def cub(a,b,e,f,n):
+    for j in range(n):
+      if j==0:q=[a,b,e,f]
+      t=1/(n-j);L_=lambda u,v:(u[0]+(v[0]-u[0])*t,u[1]+(v[1]-u[1])*t)
+      ab,be,ef=L_(q[0],q[1]),L_(q[1],q[2]),L_(q[2],q[3]);x,y=L_(ab,be),L_(be,ef);m=L_(x,y)
+      o.append('C'+D(*ab)+' '+D(*x)+' '+D(*m));q=[m,y,ef,q[3]]
+  while i<len(tk):
+    if tk[i] in 'MLCZ':c=tk[i];i+=1
+    if c=='Z':o.append('Z');p=q0;continue
+    if c=='M':p=q0=(float(tk[i]),float(tk[i+1]));i+=2;o.append('M'+D(*p));c='L';continue
+    if c=='L':
+      f=(float(tk[i]),float(tk[i+1]));i+=2;l=math.dist(p,f)
+      cub(p,(p[0]+(f[0]-p[0])/3,p[1]+(f[1]-p[1])/3),(p[0]+2*(f[0]-p[0])/3,p[1]+2*(f[1]-p[1])/3),f,max(1,round(l/60)))
+      p=f
+    if c=='C':
+      b,e,f=[(float(tk[i+2*j]),float(tk[i+2*j+1])) for j in range(3)];i+=6
+      cub(p,b,e,f,2 if math.dist(p,f)>55 else 1);p=f
+  return ''.join(o)
+def cuire(b):
+  def rond(m):
+    x,y,r_=float(m[1]),float(m[2]),float(m[3])
+    if r_<9:return m[0]
+    h=r_*.5523;return f'<path d="M{x} {y-r_} C{x+h} {y-r_} {x+r_} {y-h} {x+r_} {y} C{x+r_} {y+h} {x+h} {y+r_} {x} {y+r_} C{x-h} {y+r_} {x-r_} {y+h} {x-r_} {y} C{x-r_} {y-h} {x-h} {y-r_} {x} {y-r_} Z"{m[4]}></path>'
+  b=re.sub(r'<circle cx="(-?[\d.]+)" cy="(-?[\d.]+)" r="([\d.]+)"([^>]*)></circle>',rond,b)
+  b=re.sub(r' d="([^"]+)"',lambda m:' d="'+tremble(m[1])+'"',b)
+  b=re.sub(r' stroke-linecap="round"| stroke-linejoin="round"','',b)
+  return b.replace('></path>','/>').replace('></circle>','/>').replace('></ellipse>','/>').replace('></rect>','/>')
+COUL={}
+def var_(b):
+  def f(m):
+    h=m[2].upper();COUL[h]=1;return f'{m[1]}="var(--c{h[1:]})"'
+  return re.sub(r'(fill|stroke)="(#[0-9A-Fa-f]{6})"',f,b)
+S=lambda b,vb,l,c='':var_(f'<svg class="dessin {c}" role="img" aria-label="{l}" viewBox="{vb}">{cuire(b)}</svg>')
+sg=lambda b:b.replace(GS,'')
+# ---------- ouverture : le fil part du coeur
+moi=joseph('grand','salut',imp='coeur',dx=-5,tilt=-3)
+s_=1.15
+HERO=S(moi,'0 14 330 380','Joseph, chignon et tee-shirt blanc avec un cœur bleu, fait signe de la main')
+i_=HERO.index('stroke="var(--c1B3FBF)"');HERO=HERO[:i_]+'id="coeur" '+HERO[i_:]
+CR_='<g class="corps-crayon"><path d="M0 0 L-8 -21 L-8 -74 C-8 -78 8 -78 8 -74 L8 -21 Z" fill="var(--cFFC93C)" stroke="var(--c1E1B2B)" stroke-width="2.6"/><path d="M0 0 L-8 -21 C-5 -24 -3 -19 0 -22 C3 -19 5 -24 8 -21 Z" fill="var(--cFFFFFF)" stroke="var(--c1E1B2B)" stroke-width="2.6"/><path d="M-2.6 -24 L-2.6 -64" stroke="var(--c1E1B2B)" stroke-width="1.6" fill="none"/><path d="M-8 -66 L8 -66 L8 -77 C8 -84 -8 -84 -8 -77 Z" fill="var(--cFF9A86)" stroke="var(--c1E1B2B)" stroke-width="2.6"/><path d="M0 1 L-3 -8 L3 -8 Z" fill="var(--fil)" stroke="var(--fil)" stroke-width="2"/></g>'
+CRAYON='<g id="crayon">'+CR_+'</g>'
+# ---------- la scene du noeud
+hum=['sourire','pense','inquiet','agace','crie','grand','surpris']
+def acteur(f,x,cl):
+  c,m=f;return f'<g class="acteur {cl}" data-m="sourire" transform="translate({x} 0)">{c}</g>',f'<g class="acteur {cl}" transform="translate({x} 0)">{m}</g>'
+X=[30,335,640,945]
+A=[acteur(gens('accueil',objet='',moods=hum,mains=2,dx=5,tilt=0),X[0],'a0'),acteur(gens('affaires',objet='',moods=hum,mains=2,dx=5),X[1],'a1'),
+   acteur(gens('planete',objet='',moods=hum,mains=2,dx=0,tilt=0),X[2],'a2'),acteur(joseph(pose='tient',objet='x',moods=hum,mains=2,dx=-5),X[3],'a3')]
+COLERE='<g class="colere">'+P('M728 44 C716 30 736 22 724 6 M790 34 C780 18 802 12 792 -6 M850 44 C840 30 862 22 852 8',s='#E0432F',w=5)+P('M700 78 L682 66 M880 78 L898 66',s='#E0432F',w=5)+'</g>'
+JOUES=f'<g class="joues"><circle cx="766" cy="152" r="8" fill="#FF7F6B"/><circle cx="815" cy="152" r="8" fill="#FF7F6B"/></g>'
+XJ=X[3]
+CASES=f'<g class="cases">'+F(f'M{XJ+72} 248 L{XJ+230} 246 L{XJ+232} 366 L{XJ+70} 368 Z',W)+re_(XJ+72,248,158,30,C)+re_(XJ+84,292,62,28,Y)+re_(XJ+156,291,62,28,'#4A5478')+re_(XJ+84,330,62,28,VE)+re_(XJ+156,329,62,28,R)+'</g>'
+SCENE=var_(f'<svg id="scene" role="img" aria-label="Un nœud bleu passe de main en main. Il se serre, une femme s’énerve, puis Joseph le dénoue et en fait un outil." viewBox="0 -30 1280 432">{cuire("".join(a[0] for a in A)+COLERE)}{JOUES}{cuire(CASES)}<path id="noeud-halo"/><path id="noeud"/>{cuire("".join(a[1] for a in A))}<g id="crayon-scene">{CR_}</g></svg>')
+def scene(k,l):return f'<div class="scene" data-n="sol">{S(sg(SIT[k]),"0 0 480 400",l)}</div>'
+def rang(k,l,t,txt,inv=0):return f'<article class="rang{" inverse" if inv else ""}">{scene(k,l)}<div class="mots"><h3>{t}</h3>{txt}</div></article>'
+P_=lambda *a:''.join(f'<p>{x}</p>' for x in a)
+PASSE='<div class="passe" data-n="passe" aria-hidden="true"></div>'
+def proj(k,l,t,a,b):return f'<li><div class="scene" data-n="sol">{S(gens(k),"-10 20 320 380",l)}</div><h3>{t}</h3><dl><dt>Le nœud</dt><dd>{a}</dd><dt>Une fois dénoué</dt><dd>{b}</dd></dl></li>'
+corps=f'''
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete-page"><div>
+<a class="nom" href="#haut">joseph-beurier.fr</a>
+<nav aria-label="Menu"><a href="#travail">Comment je m'y prends</a><a href="#fait">Ce qu'on a dénoué</a><a href="#moi">Qui je suis</a><a href="#ecrire"><strong>M'écrire</strong></a>
+<button type="button" id="mode" aria-pressed="false">Nuit</button></nav>
+</div></header>
+<main id="contenu">
+<section id="haut" class="ouverture">
+<div>
+<h1>Un sac de nœuds, ça se dénoue</h1>
+<p class="chapo">Je m'appelle Joseph. J'aide les équipes à démêler leur organisation, puis on construit ensemble l'outil qui va avec.</p>
+<p>Un planning que personne ne comprend, des listes en quatre versions, une déclaration qui fait peur : on commence par regarder d'où ça vient. L'outil, c'est après.</p>
+<p class="boutons"><a class="bouton" href="#ecrire">Me raconter votre nœud</a></p>
+</div>
+<div class="portrait">{HERO}</div>
+</section>
+
+<section id="histoire" aria-label="L'histoire du nœud">
+<div class="epingle">
+<div class="recits" aria-live="off">
+<div class="recit"><h2>Un jour, un nœud arrive</h2><p>Une liste de plus, un changement de dernière minute. Rien de grave. On le prend, on se dit qu'on verra plus tard.</p></div>
+<div class="recit"><h2>On le passe au suivant</h2><p>Chacun fait de son mieux avec ce qu'il a. Un fichier par-ci, un message par-là. Le nœud change de mains, il ne se défait pas.</p></div>
+<div class="recit"><h2>Quelqu'un tire dessus</h2><p>Forcément. Et plus on tire, plus il se serre. Ce n'est pas elle le problème, c'est le nœud.</p></div>
+<div class="recit"><h2>On s'arrête et on regarde</h2><p>Je ne tire pas. Je demande d'où vient le fil, qui le tient, et à quoi il sert. On cherche le bon bout ensemble.</p></div>
+<div class="recit"><h2>Le même fil devient l'outil</h2><p>Une fois dénoué, il relie les gens. Il n'y a plus qu'à le mettre en forme : un planning, une liste, une appli. Ce dont vous avez besoin, pas plus.</p></div>
+</div>
+{SCENE}
+</div>
+</section>
+
+<section class="pale">
+<div class="large">
+<div data-n="entree" aria-hidden="true"></div>
+<h2>Vous avez sûrement le vôtre</h2>
+<p class="chapo">Les nœuds se ressemblent d'une équipe à l'autre. En voici trois que je croise souvent.</p>
+{rang('seule','Une personne au téléphone, tous les fils arrivent sur elle','Tout passe par une seule personne',P_("Elle sait qui arrive, qui part, où est la clé et pourquoi la case est orange. Quand elle est là, tout roule.","Quand elle part en vacances, plus rien n'avance. Et elle n'ose plus partir en vacances."))}
+{PASSE}
+{rang('versions','Une directrice perdue devant quatre feuilles','Il existe quatre versions du planning',P_("La bonne, c'est « final 2 ». Enfin, normalement. Celle qui est affichée dans le couloir date de mardi.","Personne n'a mal travaillé. Chacun a juste corrigé la sienne."),1)}
+{rang('quivient','Deux personnes haussent les épaules sous un point d’interrogation','Personne ne sait qui vient',P_("Les réponses sont dans les mails, dans un carnet et dans la tête de quelqu'un.","Alors on cuisine pour cinquante, au cas où."))}
+</div>
+{PASSE}
+</section>
+
+<section id="travail">
+<div class="large">
+<h2>Comment je m'y prends</h2>
+<p class="chapo">Pas de cahier des charges, pas de vocabulaire compliqué. On avance par petits bouts, et vous voyez tout.</p>
+{rang('ecoute','Joseph écoute une femme raconter son sac de nœuds',"J'écoute",P_("Tout le monde, pas seulement la personne qui m'a appelé. Celle qui fait le planning, celui qui le lit, ceux qui ne l'ouvrent jamais.","Je regarde comment vous travaillez pour de vrai. Souvent, une partie du nœud se défait déjà là."))}
+{PASSE}
+{rang('montre','Joseph montre un écran à une dame âgée','Je montre',P_("Je reviens vite avec une première version, même bancale. C'est bien plus facile d'en parler en la voyant.","Quand il y a un vrai choix à faire, je vous en montre deux ou trois. C'est vous qui tranchez."),1)}
+{rang('essaie','Une jeune personne essaie sur un téléphone, Joseph regarde','On essaie',P_("Vous l'utilisez avec vos vraies journées et vous me dites ce qui coince, sans détour. « Pas pratique » est une très bonne réponse.","Je corrige, vous réessayez. On s'arrête quand c'est simple."))}
+{PASSE}
+{rang('tourne','Trois personnes travaillent sans Joseph','Ça tourne sans moi',P_("L'outil et les données sont à vous, avec une notice pour le faire vivre. Je forme une personne ou toute l'équipe.","Si ça coince plus tard, je reste joignable. Mais le but, c'est que vous n'ayez plus besoin de moi."),1)}
+</div>
+{PASSE}
+</section>
+
+<section id="fait" class="chaud">
+<div class="large">
+<h2>Ce qu'on a dénoué</h2>
+<p class="chapo">Trois outils nés dans un centre d'accueil, utilisés tous les jours.</p>
+<ul class="projets">
+{proj('coord','Un coordinateur tient un planning','Les bénévoles',"La coordinatrice accueille plus de 500 bénévoles par an. Au moindre changement, tout était à refaire.","Inscriptions, planning et présences au même endroit. Elle a retrouvé du temps pour les gens.")}
+{proj('cuisine','Une cuisinière tient une marmite','La cuisine',"650 repas par semaine en moyenne, avec les recettes d'un côté et les commandes de l'autre.","De la recette au menu, puis à la commande et au stock. La cuisine cuisine.")}
+{proj('festival','Un animateur tient un micro','Le festival',"250 participants, des navettes, des badges, des courriers, et tout à réinventer chaque année.","Un seul endroit pour préparer, une appli pour les participants. L'an prochain, on repart de là.")}
+</ul>
+</div>
+{PASSE}
+<div class="large lmnp">
+<img src="images/lmnp-pas-a-pas.webp" width="1200" height="356" alt="LMNP pas à pas. Votre déclaration, sans faux pas.">
+<div><h3>Les nœuds administratifs aussi</h3><p>LMNP pas à pas aide un propriétaire à déclarer lui-même sa location meublée, question par question. Si un chiffre ne colle pas, l'appli le dit. Vos chiffres restent sur votre ordinateur.</p><p>Ouverture le 14 février 2027. Je ne suis pas expert-comptable : l'appli guide, elle ne remplace pas un conseil.</p></div>
+</div>
+</section>
+
+<section class="promesses">
+<div class="passe" data-n="aller" aria-hidden="true"></div>
+<div class="large">
+<h2>Ce que je vous promets</h2>
+<dl>
+<div><dt>Tout vous appartient</dt><dd>L'outil, les données et la notice. Rien ne s'arrête si je m'arrête.</dd></div>
+<div><dt>Ça reste entre nous</dt><dd>On l'écrit noir sur blanc. Je ne montre jamais votre projet sans votre accord.</dd></div>
+<div><dt>Juste les données utiles</dt><dd>Vous savez où elles sont et qui y a accès. On peut aussi travailler sur des exemples inventés.</dd></div>
+<div><dt>Le premier échange est gratuit</dt><dd>Au téléphone ou chez vous, en Sarthe, en Mayenne ou dans le Doubs. Ensuite, un devis clair, ou rien du tout.</dd></div>
+</dl>
+</div>
+{PASSE}
+</section>
+
+<section id="moi">
+<div class="large moi">
+<img data-n="rond" src="images/joseph.webp" width="660" height="660" alt="Joseph, assis sur une terrasse, des montagnes derrière lui">
+<div>
+<h2>En vrai, c'est moi</h2>
+<p>Je viens du soin et de l'éducation, pas de la tech. J'ai étudié la psychologie, puis travaillé dans des écoles, des foyers et des établissements de soin.</p>
+<p>J'y ai vu des équipes s'épuiser à tirer sur des nœuds. Et ce que ça change quand quelqu'un prend le temps de chercher le bon bout.</p>
+<h3>Et l'IA dans tout ça ?</h3>
+<p>Je travaille avec une IA. Elle écrit le code, et elle a tracé les dessins de cette page à partir de mes idées. Moi, j'écoute, je choisis, j'essaie et je refuse ce qui ne va pas. Et c'est moi qui vous réponds.</p>
+</div>
+</div>
+{PASSE}
+</section>
+
+<section id="ecrire">
+<div class="large contact">
+<div>
+<h2>C'est quoi, votre nœud ?</h2>
+<p class="chapo">Racontez-le-moi en deux lignes, même en vrac. Surtout en vrac.</p>
+<a data-n="fin" class="adresse" href="mailto:joseph.beurier@etik.com">joseph.beurier@etik.com</a>
+<p class="pied">Joseph Beurier, Sarthe, Mayenne et Doubs</p>
+</div>
+<div class="portrait">{S(joseph('sourire','menton',dx=-6),'20 14 290 380','Joseph écoute, la main au menton')}</div>
+</div>
+</section>
+</main>
+<svg id="grand-fil" aria-hidden="true"><g id="fil-a"></g><g id="fil-b"></g>{CRAYON}</svg>
+'''
+FOND='#14235C'
+def nuit(h):
+  if h in('#1E1B2B','#1E1B2C'):return '#FFFFFF'
+  if h=='#1B3FBF':return '#FFC93C'
+  if h in('#E0432F','#FF7F6B'):return '#FF9A86'
+  return FOND
+COUL.update({'#FFC93C':1,'#FF9A86':1,'#1E1B2B':1,'#FFFFFF':1})
+vj=''.join(f'--c{h[1:]}:{h};' for h in COUL)+'--fond:#fff;--encre:#1E1B2B;--fil:#1B3FBF;--pale:#E6EEFF;--chaud:#FFF3D1;--fin:#FFC93C;--bouton:#1B3FBF;--sur-bouton:#fff'
+vn=''.join(f'--c{h[1:]}:{nuit(h)};' for h in COUL)+f'--fond:{FOND};--encre:#fff;--fil:#FFC93C;--pale:#1A2C70;--chaud:#1A2C70;--fin:#0E1A47;--bouton:#FFC93C;--sur-bouton:#14235C'
+css=f''':root{{color-scheme:light;{vj}}}
+@media (prefers-color-scheme:dark){{:root:not([data-theme=light]){{color-scheme:dark;{vn}}}}}
+:root[data-theme=dark]{{color-scheme:dark;{vn}}}
+'''+open(ICI/'style-base.css').read()
+html=f'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joseph Beurier, un sac de nœuds, ça se dénoue</title>
+<meta name="description" content="J'aide les équipes et les bénévoles à démêler leur organisation, puis on construit ensemble l'outil qui va avec. Sarthe, Mayenne, Doubs.">
+<meta name="claude:search" content="Site personnel de Joseph Beurier. Un fil bleu se déroule au défilement, passe dans des mains, fait un nœud puis devient un outil. Personnages dessinés, mode nuit, présentation de la méthode, des projets et contact.">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>{corps}<script src="fil.js"></script>
+</body>
+</html>
+'''
+O_=str(ICI.parent)+'/'
+open(O_+'index.html','w').write(html);open(O_+'style.css','w').write(css)
+open(O_+'images/icone.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -40 96 72"><path d="M-42 18 C-20 24 -4 18 0 10 C22 -6 26 -24 12 -28 C4 -30 0 -22 0 -18 C0 -22 -4 -30 -12 -28 C-26 -24 -22 -6 0 10 C4 18 20 24 42 18" fill="none" stroke="#1B3FBF" stroke-width="9" stroke-linecap="round"/></svg>')
+print(len(html))
