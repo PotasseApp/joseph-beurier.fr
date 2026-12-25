@@ -78,7 +78,7 @@ def scene(k,l):return f'<div class="scene" data-n="sol">{S(sg(SIT[k]),f"0 {HAUT.
 def rang(k,l,t,txt,inv=0):return f'<article class="rang{" inverse" if inv else ""}">{scene(k,l)}<div class="mots"><h3>{t}</h3>{txt}</div></article>'
 P_=lambda *a:''.join(f'<p>{x}</p>' for x in a)
 PASSE='<div class="passe" data-n="passe" aria-hidden="true"></div>'
-def proj(k,l,t,a,b,alt):return f'<li><div class="scene" data-n="sol">{S(gens(k),"-10 20 320 380",l)}</div><h3>{t}</h3><dl><dt>Le nœud</dt><dd>{a}</dd><dt>Une fois dénoué</dt><dd>{b}</dd></dl><img src="images/ecran-{k}.webp" width="960" height="720" loading="lazy" alt="{alt}"></li>'
+def proj(k,l,t,a,b):return f'<li><div class="scene" data-n="sol">{S(gens(k),"-10 20 320 380",l)}</div><h3>{t}</h3><dl><dt>Le nœud</dt><dd>{a}</dd><dt>Une fois dénoué</dt><dd>{b}</dd></dl></li>'
 corps=f'''
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header class="tete-page"><div>
@@ -143,15 +143,14 @@ corps=f'''
 <h2>Ce qu'on a dénoué</h2>
 <p class="chapo">Trois outils nés dans un centre d'accueil, utilisés tous les jours.</p>
 <ul class="projets">
-{proj('coord','Un coordinateur tient un planning','Les bénévoles',"La coordinatrice accueille plus de 500 bénévoles par an. Au moindre changement, tout était à refaire.","Inscriptions, planning et présences au même endroit. Elle ne remplit plus de cases pour rien, et elle est de nouveau disponible pour les gens.","L'écran de la coordinatrice : les demandes à traiter et les places à remplir dans la semaine")}
-{proj('cuisine','Une cuisinière tient une marmite','La cuisine',"650 repas par semaine en moyenne, avec les recettes d'un côté et les commandes de l'autre.","De la recette au menu, puis à la commande et au stock. La cuisine cuisine.","L'écran de la cuisine : le menu de la semaine, repas par repas")}
-{proj('festival','Un animateur tient un micro','Le festival',"250 participants, des navettes, des badges, des courriers, et tout à réinventer chaque année.","Un seul endroit pour préparer, une appli pour les participants. L'an prochain, on repart de là.","L'écran du festival : la prochaine échéance, les navettes, les badges, les courriers et l'appli")}
+{proj('coord','Un coordinateur tient un planning','Les bénévoles',"La coordinatrice accueille plus de 500 bénévoles par an. Au moindre changement, tout était à refaire.","Inscriptions, planning et présences au même endroit. Elle ne remplit plus de cases pour rien, et elle est de nouveau disponible pour les gens.")}
+{proj('cuisine','Une cuisinière tient une marmite','La cuisine',"650 repas par semaine en moyenne, avec les recettes d'un côté et les commandes de l'autre.","De la recette au menu, puis à la commande et au stock. La cuisine cuisine.")}
+{proj('festival','Un animateur tient un micro','Le festival',"250 participants, des navettes, des badges, des courriers, et tout à réinventer chaque année.","Un seul endroit pour préparer, une appli pour les participants. L'an prochain, on repart de là.")}
 </ul>
-<p class="note">L'écran de la cuisine vient de la version de démonstration. Les deux autres sont redessinés. Les noms et les chiffres affichés sont inventés.</p>
 </div>
 {PASSE}
 <div class="large lmnp">
-<img src="images/lmnp-pas-a-pas.webp" width="1200" height="780" loading="lazy" alt="La page d'accueil de LMNP pas à pas : un immeuble, puis un chemin de marches qui mène aux étapes de la déclaration">
+<img src="images/lmnp-pas-a-pas.webp" width="1600" height="960" loading="lazy" alt="Le site LMNP pas à pas : « Votre déclaration LMNP, sans vous perdre en chemin », avec un immeuble et un chemin de marches">
 <div><h3>Les nœuds administratifs aussi</h3><p>LMNP pas à pas aide un propriétaire à déclarer lui-même sa location meublée, question par question. Si un chiffre ne colle pas, l'appli le dit. Vos chiffres restent sur votre ordinateur.</p><p>Ouverture le 14 février 2027. Je ne suis pas expert-comptable : l'appli guide, elle ne remplace pas un conseil.</p></div>
 </div>
 </section>
