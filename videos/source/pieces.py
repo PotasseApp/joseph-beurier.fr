@@ -16,9 +16,10 @@ def ops(s):
         o.append([d,a.get('fill','none'),a.get('stroke','none'),float(a.get('stroke-width',0)),1 if a.get('fill-rule')=='evenodd' else 0])
     return o
 def main0(p):return ops(main(0,0,p))
+def tronc(f):return P('M126 188 C96 196 74 206 65 238 C58 286 74 350 82 414 C120 424 182 424 219 413 C227 350 243 286 236 238 C228 206 205 196 175 188 C162 202 140 202 126 188 Z',f)
 def perso(peau,chev,ch,haut,acc='',avant='',barb=0,bc=None,lun=0,jo=None,sol=0,court=0,bas=640,tatou=0):
     p=PEAUX[peau];a,z=jo_chev(jo) if jo else cheveux(chev,ch)
-    return dict(peau=p,haut=haut,court=court,barbe=barb,lun=lun,tatou=tatou,arr=ops(a),cou=ops(cou(p)),buste=ops(buste(haut,bas)),acc=ops(acc.replace(' 392',f' {bas}')),crane=ops(crane(p)),
+    return dict(peau=p,haut=haut,court=court,barbe=barb,lun=lun,tatou=tatou,poilc=(JH if jo else ch),tronc=ops(tronc(haut)),arr=ops(a),cou=ops(cou(p)),buste=ops(buste(haut,bas)),acc=ops(acc.replace(' 392',f' {bas}')),crane=ops(crane(p)),
       poil=ops(barbe(JH if jo else (bc or ch))) if barb else [],devant=ops(z+(SOL if sol else '')+avant),main=main0(p),paume=ops(paume(0,0,p)))
 C_={'elle':perso(0,'court',G,Y,acc=COL,lun=1),
  'jo':perso(1,None,None,W,jo='chignon',barb=1,sol=1,court=1,tatou=1),
