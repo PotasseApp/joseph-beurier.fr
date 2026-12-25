@@ -90,9 +90,9 @@ corps=f'''
 <section id="haut" class="ouverture">
 <h1>Et si on prenait ça par le bon bout ?</h1>
 <div class="portrait">{HERO}</div>
-<p class="chapo">Je m'appelle Joseph. Dans les associations, les lieux d'accueil et de soin, j'aide les équipes qui s'occupent des autres à démêler leur organisation.</p>
+<p class="chapo">Je m'ap&shy;pelle Joseph. Dans les asso&shy;cia&shy;tions, les lieux d'ac&shy;cueil et de soin, j'aide les équipes qui s'oc&shy;cupent des autres à dé&shy;mê&shy;ler leur orga&shy;ni&shy;sa&shy;tion.</p>
 <div class="suite">
-<p>Vous avez des bénévoles, des plannings et beaucoup de bonne volonté. Et quelque part au milieu, un nœud. On regarde d'où il vient, puis on construit ensemble l'outil qui va avec.</p>
+<p>Vous avez des bé&shy;né&shy;voles, des plan&shy;nings et beau&shy;coup de bonne volon&shy;té. Et quel&shy;que part au milieu, un nœud. On re&shy;garde d'où il vient, puis on cons&shy;truit en&shy;semble l'ou&shy;til qui va avec.</p>
 </div>
 <a class="voir" aria-label="Vous avez deux minutes ? Regarder le film" href="videos/deux-minutes.mp4"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27.5"/><path d="M24.5 19.6 C24.5 17.8 26.3 16.8 27.8 17.8 L42 27.6 C43.4 28.6 43.4 30.6 42 31.6 L27.8 42.2 C26.3 43.2 24.5 42.2 24.5 40.4 Z"/></svg><span><strong>Vous avez deux minutes ?</strong></span></a>
 </section>
@@ -252,7 +252,7 @@ html=f'''<!DOCTYPE html>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>{corps}<script src="mode.js"></script><script src="mot.js"></script><script src="film.js"></script><script src="fil.js"></script>
+<body>{corps}<script src="mode.js"></script><script src="mot.js"></script><script src="film.js"></script><script src="texte.js"></script><script src="fil.js"></script>
 </body>
 </html>
 '''
@@ -351,6 +351,6 @@ v=lambda f:f+'?v='+hashlib.sha1(open(O_+f,'rb').read()).hexdigest()[:8]
 for f in('index.html','mentions-legales.html','confidentialite.html','404.html'):
   h=open(O_+f).read()
   h=re.sub(r' ([?!:;»])',chr(160)+r'\1',h).replace('« ','«'+chr(160))   # espaces insecables
-  for a in('style.css','mode.js','mot.js','film.js','fil.js'):h=h.replace(f'"{a}"',f'"{v(a)}"')
+  for a in('style.css','mode.js','mot.js','film.js','texte.js','fil.js'):h=h.replace(f'"{a}"',f'"{v(a)}"')
   open(O_+f,'w').write(h)
 print('ok')
