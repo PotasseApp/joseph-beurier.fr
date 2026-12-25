@@ -103,7 +103,7 @@
   const vue = (x) => scene.setAttribute('viewBox', G && G.etroit || innerWidth <= 820 ? `${x.toFixed(1)} 4 420 396` : '0 -30 1280 432');
 
   function poser() {
-    const W = document.body.clientWidth, etroit = innerWidth <= 820, m = Math.max(13, (W - 1120) / 2 - 34), h = mesurer(histoire), e = mesurer(epingle), H = e.h;
+    const W = document.body.clientWidth, etroit = innerWidth <= 820, m = Math.max(11, (W - 1120) / 2 - 34), serre = m < 40, h = mesurer(histoire), e = mesurer(epingle), H = e.h;
     G = { W, H, etroit, h, taille: etroit ? 0.8 : 1 };
 
     /* repères de la scène : où passe la verticale de gauche, où sort celle de droite */
@@ -118,7 +118,7 @@
     let dc = 0; for (let i = 1; i < pc.length; i++) dc += Math.hypot(pc[i][0] - pc[i - 1][0], pc[i][1] - pc[i - 1][1]);
     const [cx, cy] = pc[60], u = M.a, o = mesurer($('.ouverture')), bas = o.y + o.h, droite = etroit ? W - 20 : cx + 62 * u;
     A = new Fil($('#fil-a'), [...pc,
-      [cx + 9 * u, cy - 1 * u, 3], [cx + 24 * u, cy + 1 * u, 14], [(cx + 24 * u + droite) / 2, cy + 14 * u, 26], [droite, cy + (etroit ? 74 : 58) * u, 30], ...(etroit ? [[W - 13, cy + 130 * u, 26], [W - 13, bas - 112, 22]] : [[droite - 8 * u, cy + 116 * u, 30]]),
+      [cx + 9 * u, cy - 1 * u, 3], [cx + 24 * u, cy + 1 * u, 14], [(cx + 24 * u + droite) / 2, cy + 14 * u, 26], [droite, cy + (etroit ? 74 : 58) * u, 30], ...(etroit ? [[W - 11, cy + 130 * u, 26], [W - 11, bas - 112, 22]] : [[droite - 8 * u, cy + 116 * u, 30]]),
       [W * (etroit ? 0.74 : 0.66), bas - (etroit ? 52 : 66), 34], [W * 0.46, bas - 92, 34], [W * 0.26, bas - 66, 34], ...(etroit ? [] : [[G.xg + 60, bas - 78, 30]]), [G.xg, bas - 20, 26], [G.xg, h.y - 60 > bas - 10 ? h.y - 60 : bas + 4, 8], [G.xg, h.y + 24, 0]], etroit ? 0.5 : 1, dc);
     A.fin = A.L;
 
@@ -128,7 +128,7 @@
     let av = null, demi = 0;
     n.forEach((a, i) => {
       const t = a.el.dataset.n, su = n[i + 1], y = (k) => a.y + a.h * k;
-      if (t === 'entree') { S([W * 0.8, a.y - 34], [W * 0.6, a.y - 52], [W * 0.38, a.y - 34], [Math.max(W * 0.17, m + 46), a.y - 50], ...(etroit ? [[m + 12, a.y - 46, 14], [m, a.y - 22, 12], [m, a.y + 50]] : [[m, a.y + 14]])); av = null; }
+      if (t === 'entree') { S([W * 0.8, a.y - 34], [W * 0.6, a.y - 52], [W * 0.38, a.y - 34], [Math.max(W * 0.17, m + 46), a.y - 50], ...(serre ? [[m + 12, a.y - 46, 14], [m, a.y - 22, 12], [m, a.y + 50]] : [[m, a.y + 14]])); av = null; }
       else if (t === 'passe') { S([W - m - Math.max(34, demi + 12), y(0.56), demi ? 14 : 28], [W * 0.72, y(0.66)], [W * 0.5, y(0.5)], [W * 0.28, y(0.68)], [W * 0.1, y(0.54)], [m, y(0.98)]); av = null; demi = 0; }
       else if (t === 'aller') {
         S([m, y(0.05)], [W * 0.1, y(0.5)], [W * 0.3, y(0.62)], [W * 0.52, y(0.44)], [W * 0.75, y(0.6)], [W - m - 34, y(0.5)], [W - m, y(0.95)]);
@@ -142,17 +142,17 @@
             const q = Math.max(24, (a.y - av.y - 24) / 2);
             for (let j = 0; j <= 6; j++) S([W - m - q + q * Math.sin(j * Math.PI / 6), av.y + 2 + q - q * Math.cos(j * Math.PI / 6), 12]);
             S([W * 0.68, av.y + 2 * q + 8], [W * 0.4, av.y + 2 * q - 6], [m + 50, av.y + 2 * q + 6], [m, av.y + 2 * q + 60], [m, s - 44]);
-          } else S([W - m, av.y + 40], [W - m, (av.y + a.y) / 2], [W - m, a.y - 84], [W - m - 26, a.y - 52], [W * 0.5, a.y - 44], [m + 26, a.y - 50], [m, a.y - 10], [m, s - 44]);
+          } else S([W - m - 20, av.y + 1, 8], [W - m - 3, av.y + 11, 8], [W - m, av.y + 30, 8], [W - m, (av.y + a.y) / 2], [W - m, a.y - 84], [W - m - 26, a.y - 52], [W * 0.5, a.y - 44], [m + 26, a.y - 50], [m, a.y - 10], [m, s - 44]);
         } else if (av) { const q = (av.d + a.x) / 2, r = 15; if (a.x - av.d > 34) for (let j = 0; j <= 8; j++) S([q - 5 + j * 1.25 + r * Math.sin(j * Math.PI / 4), s - r + r * Math.cos(j * Math.PI / 4), 5]); }
-        else S([m, s - 90], [m + 24, s - 8]);
+        else S(...(serre ? [[m, s - 60, 12], [m + 3, s - 12, 9], [m + 14, s - 2, 9]] : [[m, s - 90], [m + 24, s - 8]]));
         S([a.x + 6, s, 10], [a.x + a.w * 0.35, s + 1.5, 10], [a.x + a.w * 0.65, s - 1, 10], [d - 6, s, 10]);
         av = { d, y: s }; sols.push({ el: a.el, x: a.x + a.w * 0.35, y: s });
-        if (su && su.el.dataset.n === 'passe') { const f = su.y + su.h * 0.56; if (f - s <= 200) { demi = (f - s) / 2; for (let j = 0; j <= 6; j++) S([W - m - demi + demi * Math.sin(j * Math.PI / 6), s + demi - demi * Math.cos(j * Math.PI / 6), 14]); } else S([Math.min(W - m - 60, d + 60), s + 3], [W - m - 26, s + 8], [W - m, (s + f) / 2]); if (f - s > 200) S([W - m, f - 60]); }
+        if (su && su.el.dataset.n === 'passe') { const f = su.y + su.h * 0.56; if (f - s <= 200) { demi = (f - s) / 2; for (let j = 0; j <= 6; j++) S([W - m - demi + demi * Math.sin(j * Math.PI / 6), s + demi - demi * Math.cos(j * Math.PI / 6), 14]); } else if (etroit) S([W - m - 20, s + 1, 8], [W - m - 3, s + 11, 8], [W - m, s + 30, 8], [W - m, (s + f) / 2]); else S([Math.min(W - m - 60, d + 60), s + 3], [W - m - 26, s + 8], [W - m, (s + f) / 2]); if (f - s > 200) S([W - m, f - 60]); }
       } else {
         const rond = t === 'rond', X = a.x + a.w / 2, Y = a.y + a.h / 2, rx = a.w / 2 + (rond ? 12 : 26), ry = a.h / 2 + (rond ? 12 : 18);
         S([Math.max(6, X - rx - 14), Y - ry * (rond ? 0.95 : 2.4)]);
         for (let j = 0; j <= 13; j++) { const g = Math.PI * (1 - j / 6), k = 1 + (j > 11 ? 0.025 * (j - 11) : 0); S([X + Math.cos(g) * rx * k, Y + Math.sin(g) * ry * k, 8]); }
-        if (rond && etroit) S([X, Y + ry + 22], [W - m - 30, Y + ry + 26], [W - m, Y + ry + 60]);
+        if (rond && etroit) S([X, Y + ry + 22], [W - m - 30, Y + ry + 26], [W - m, Y + ry + 60], ...(su ? [[W - m, su.y - 60], [W - m, su.y + 12]] : []));
         else if (rond) S([X - rx * 0.5, Y + ry * 1.1], [X + rx * 0.5, Y + ry * 1.16], [W * 0.66, Y + ry * 1.12], [W - m - 40, Y + ry * 1.16], [W - m, Y + ry * 1.3]);
         av = null;
       }

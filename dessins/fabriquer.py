@@ -79,7 +79,7 @@ corps=f'''
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header class="tete-page"><div>
 <a class="nom" href="#haut">joseph-beurier.fr</a>
-<nav aria-label="Menu"><a href="#travail">Comment je m'y prends</a><a href="#fait">Ce qu'on a dénoué</a><a href="#moi">Qui je suis</a><a href="#ecrire"><strong>M'écrire</strong></a>
+<nav aria-label="Menu"><a href="#travail">Comment je m'y prends</a><a class="projets-lien" href="#fait">Mes projets</a><a href="#moi">Qui je suis</a><a href="#ecrire"><strong>M'écrire</strong></a>
 <button type="button" id="mode" aria-pressed="false">Nuit</button></nav>
 </div></header>
 <main id="contenu">
