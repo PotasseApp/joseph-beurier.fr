@@ -94,13 +94,13 @@
   }
 
   /* ---------- le trajet, calculé d'après la mise en page ---------- */
-  const histoire = $('#histoire'), epingle = $('.epingle'), scene = $('#scene'), coeur = $('#coeur');
+  const flottant = $('.flottant'), contact = $('#ecrire'), histoire = $('#histoire'), epingle = $('.epingle'), scene = $('#scene'), coeur = $('#coeur');
   let A, B, G, allumes = [];
   function mesurer(el) {
     const r = el.getBoundingClientRect(), b = document.body.getBoundingClientRect();
     return { el, x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height };
   }
-  const vue = (x) => scene.setAttribute('viewBox', G && G.etroit || innerWidth <= 820 ? `${x.toFixed(1)} -30 420 432` : '0 -30 1280 432');
+  const vue = (x) => scene.setAttribute('viewBox', G && G.etroit || innerWidth <= 820 ? `${x.toFixed(1)} 4 420 396` : '0 -30 1280 432');
 
   function poser() {
     const W = document.body.clientWidth, etroit = innerWidth <= 820, m = Math.max(13, (W - 1120) / 2 - 34), h = mesurer(histoire), e = mesurer(epingle), H = e.h;
@@ -116,10 +116,10 @@
     const M = coeur.getScreenCTM(), b = document.body.getBoundingClientRect(), Lc = coeur.getTotalLength(), pc = [];
     for (let i = 0; i <= 60; i++) { const q = coeur.getPointAtLength(Lc * i / 60), r = new DOMPoint(q.x, q.y).matrixTransform(M); pc.push([r.x - b.left, r.y - b.top, 0]); }
     let dc = 0; for (let i = 1; i < pc.length; i++) dc += Math.hypot(pc[i][0] - pc[i - 1][0], pc[i][1] - pc[i - 1][1]);
-    const [cx, cy] = pc[60], u = M.a, o = mesurer($('.ouverture')), bas = o.y + o.h, droite = Math.min(W - 16, cx + 62 * u);
+    const [cx, cy] = pc[60], u = M.a, o = mesurer($('.ouverture')), bas = o.y + o.h, droite = etroit ? W - 20 : cx + 62 * u;
     A = new Fil($('#fil-a'), [...pc,
-      [cx + 9 * u, cy - 1 * u, 3], [cx + 24 * u, cy + 1 * u, 14], [(cx + 24 * u + droite) / 2, cy + 14 * u, 26], [droite, cy + 58 * u, 30], [droite - 8 * u, cy + 116 * u, 30],
-      [W * 0.66, bas - 66, 34], [W * 0.46, bas - 92, 34], [W * 0.26, bas - 66, 34], [G.xg + 60, bas - 78, 30], [G.xg, bas - 20, 26], [G.xg, h.y - 60 > bas - 10 ? h.y - 60 : bas + 4, 8], [G.xg, h.y + 24, 0]], etroit ? 0.5 : 1, dc);
+      [cx + 9 * u, cy - 1 * u, 3], [cx + 24 * u, cy + 1 * u, 14], [(cx + 24 * u + droite) / 2, cy + 14 * u, 26], [droite, cy + (etroit ? 74 : 58) * u, 30], ...(etroit ? [[W - 13, cy + 130 * u, 26], [W - 13, bas - 112, 22]] : [[droite - 8 * u, cy + 116 * u, 30]]),
+      [W * (etroit ? 0.74 : 0.66), bas - (etroit ? 52 : 66), 34], [W * 0.46, bas - 92, 34], [W * 0.26, bas - 66, 34], ...(etroit ? [] : [[G.xg + 60, bas - 78, 30]]), [G.xg, bas - 20, 26], [G.xg, h.y - 60 > bas - 10 ? h.y - 60 : bas + 4, 8], [G.xg, h.y + 24, 0]], etroit ? 0.5 : 1, dc);
     A.fin = A.L;
 
     /* 2. après la scène, le fil reprend exactement où il en était */
@@ -135,7 +135,7 @@
         if (su) S([W - m, su.y - 10]);
         av = null;
       } else if (t === 'sol') {
-        const s = a.y + a.h * 0.98, d = a.x + a.w;
+        const s = a.y + a.h - 8 * a.w / a.el.firstElementChild.viewBox.baseVal.width, d = a.x + a.w;
         if (av && Math.abs(av.y - s) > 60) {
           if (!etroit && a.x > av.d - 60) S([av.d + 34, av.y + 10], [(av.d + a.x) / 2, av.y + 70], [(av.d + a.x) / 2 + 4, s - 70], [a.x - 26, s - 8]);
           else if (a.y - av.y < 170) {
@@ -275,6 +275,8 @@
     const finEpingle = h.y + h.h - H, p = borne((ys - h.y) / (h.h - H)), e = Math.max(0, ys - finEpingle);
     const cadence = 1 - (0.36 * H - G.lv) / (1.2 * H), apres = e * cadence;
     const r = histoire.getBoundingClientRect(); let bs = null;
+    /* le bouton flottant s'efface devant l'histoire du nœud et devant le contact */
+    flottant.classList.toggle('cache', (r.top < H * 0.45 && r.bottom > H * 0.8) || contact.getBoundingClientRect().top < H * 0.85);
     const visible = r.top < innerHeight + 80 && r.bottom > -80;
     if (visible) bs = jouer(p, calme ? 0 : t, calme ? 1e6 : ys + 0.64 * H - h.y, calme ? 1e6 : apres);
 

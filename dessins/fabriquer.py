@@ -67,8 +67,10 @@ COLERE='<g class="colere">'+P('M728 44 C716 30 736 22 724 6 M790 34 C780 18 802 
 JOUES=f'<g class="joues"><circle cx="766" cy="152" r="8" fill="#FF7F6B"/><circle cx="815" cy="152" r="8" fill="#FF7F6B"/></g>'
 XJ=X[3]
 CASES=f'<g class="cases">'+F(f'M{XJ+72} 248 L{XJ+230} 246 L{XJ+232} 366 L{XJ+70} 368 Z',W)+re_(XJ+72,248,158,30,C)+re_(XJ+84,292,62,28,Y)+re_(XJ+156,291,62,28,'#4A5478')+re_(XJ+84,330,62,28,VE)+re_(XJ+156,329,62,28,R)+'</g>'
-SCENE=var_(f'<svg id="scene" role="img" aria-label="Un nœud bleu passe de main en main. Il se serre, une femme s’énerve, puis Joseph le dénoue et en fait un outil." viewBox="0 -30 1280 432">{cuire("".join(a[0] for a in A)+COLERE)}{JOUES}{cuire(CASES)}<path id="noeud-halo"/><path id="noeud"/>{cuire("".join(a[1] for a in A))}<g id="crayon-scene">{CR_}</g></svg>')
-def scene(k,l):return f'<div class="scene" data-n="sol">{S(sg(SIT[k]),"0 0 480 400",l)}</div>'
+SCENE=var_(f'<svg id="scene" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Un nœud bleu passe de main en main. Il se serre, une femme s’énerve, puis Joseph le dénoue et en fait un outil." viewBox="0 -30 1280 432">{cuire("".join(a[0] for a in A)+COLERE)}{JOUES}{cuire(CASES)}<path id="noeud-halo"/><path id="noeud"/>{cuire("".join(a[1] for a in A))}<g id="crayon-scene">{CR_}</g></svg>')
+# blanc au-dessus de chaque dessin, retire pour ne pas laisser de vide
+HAUT={"versions":54,"quivient":14,"montre":88,"tourne":155}
+def scene(k,l):return f'<div class="scene" data-n="sol">{S(sg(SIT[k]),f"0 {HAUT.get(k,0)} 480 {400-HAUT.get(k,0)}",l)}</div>'
 def rang(k,l,t,txt,inv=0):return f'<article class="rang{" inverse" if inv else ""}">{scene(k,l)}<div class="mots"><h3>{t}</h3>{txt}</div></article>'
 P_=lambda *a:''.join(f'<p>{x}</p>' for x in a)
 PASSE='<div class="passe" data-n="passe" aria-hidden="true"></div>'
@@ -82,13 +84,15 @@ corps=f'''
 </div></header>
 <main id="contenu">
 <section id="haut" class="ouverture">
-<div>
+<div class="titre">
 <h1>Un sac de nœuds, ça se dénoue</h1>
 <p class="chapo">Je m'appelle Joseph. J'aide les équipes à démêler leur organisation, puis on construit ensemble l'outil qui va avec.</p>
+</div>
+<div class="portrait">{HERO}</div>
+<div class="suite">
 <p>Un planning que personne ne comprend, des listes en quatre versions, une déclaration qui fait peur : on commence par regarder d'où ça vient. L'outil, c'est après.</p>
 <p class="boutons"><a class="bouton" href="#ecrire">Me raconter votre nœud</a></p>
 </div>
-<div class="portrait">{HERO}</div>
 </section>
 
 <section id="histoire" aria-label="L'histoire du nœud">
@@ -188,6 +192,7 @@ corps=f'''
 </div>
 </section>
 </main>
+<a class="bouton flottant" href="#ecrire">M'écrire</a>
 <svg id="grand-fil" aria-hidden="true"><g id="fil-a"></g><g id="fil-b"></g>{CRAYON}</svg>
 '''
 FOND='#14235C'
@@ -284,6 +289,7 @@ import hashlib
 v=lambda f:f+'?v='+hashlib.sha1(open(O_+f,'rb').read()).hexdigest()[:8]
 for f in('index.html','mentions-legales.html','confidentialite.html'):
   h=open(O_+f).read()
+  h=re.sub(r' ([?!:;»])',chr(160)+r'\1',h).replace('« ','«'+chr(160))   # espaces insecables
   for a in('style.css','mode.js','fil.js'):h=h.replace(f'"{a}"',f'"{v(a)}"')
   open(O_+f,'w').write(h)
 print('ok')
