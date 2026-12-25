@@ -92,6 +92,7 @@ corps=f'''
 <h1>Et si on prenait ça par le bon bout ?</h1>
 <p class="chapo">Je m'appelle Joseph. Dans les associations, les lieux d'accueil et de soin, j'aide les équipes qui s'occupent des autres à démêler leur organisation.</p>
 </div>
+<a class="voir" href="videos/deux-minutes.mp4"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27.5"/><path d="M24.5 19.6 C24.5 17.8 26.3 16.8 27.8 17.8 L42 27.6 C43.4 28.6 43.4 30.6 42 31.6 L27.8 42.2 C26.3 43.2 24.5 42.2 24.5 40.4 Z"/></svg><span><strong>Vous avez deux minutes ?</strong> <span class="lien"><span class="plus">Regarder le film, </span>1 min 15</span></span></a>
 <div class="portrait">{HERO}</div>
 <div class="suite">
 <p>Vous avez des bénévoles, des plannings et beaucoup de bonne volonté. Et quelque part au milieu, un nœud. On regarde d'où il vient, puis on construit ensemble l'outil qui va avec.</p>
@@ -221,6 +222,10 @@ corps=f'''
 <p class="direct">Ou directement à <strong class="adresse-mot">joseph.beurier@etik.com</strong> <button type="button" class="copier">Copier l'adresse</button></p>
 </form>
 </dialog>
+<dialog id="film" aria-label="Le film : Vous avez deux minutes ?">
+<button type="button" class="fermer" aria-label="Fermer le film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+<video controls playsinline preload="none" width="720" height="1280" poster="images/deux-minutes.webp"><track kind="captions" src="videos/deux-minutes.vtt" srclang="fr" label="Français"></video>
+</dialog>
 <svg id="grand-fil" aria-hidden="true"><g id="fil-a"></g><g id="fil-b"></g>{CRAYON}</svg>
 '''
 FOND='#14235C'
@@ -249,7 +254,7 @@ html=f'''<!DOCTYPE html>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>{corps}<script src="mode.js"></script><script src="mot.js"></script><script src="fil.js"></script>
+<body>{corps}<script src="mode.js"></script><script src="mot.js"></script><script src="film.js"></script><script src="fil.js"></script>
 </body>
 </html>
 '''
@@ -301,7 +306,7 @@ def page(fichier,titre,desc,intro,parties):
 page('mentions-legales.html','Mentions légales',"Qui édite et qui héberge le site de Joseph Beurier.",'<p class="chapo">Qui est derrière ce site, et où il est rangé.</p>',[
  ("Qui édite ce site",QUI+"<p>Directeur de la publication : Joseph Beurier.</p>"),
  ("Qui héberge ce site",HOTES[HEBERGEUR][0]),
- ("Textes, photo et dessins","<p>Vous pouvez citer de courts extraits de ce site en indiquant d'où ils viennent. Pour le reste, écrivez-moi avant de réutiliser quelque chose.</p><p>Les dessins ont été tracés par une IA à partir de mes idées. Les personnes dessinées sont inventées, sauf moi.</p><p>Polices : Young Serif et Atkinson Hyperlegible Next, sous licence libre SIL Open Font License.</p>"),
+ ("Textes, photo et dessins","<p>Vous pouvez citer de courts extraits de ce site en indiquant d'où ils viennent. Pour le reste, écrivez-moi avant de réutiliser quelque chose.</p><p>Les dessins ont été tracés par une IA à partir de mes idées. Les personnes dessinées sont inventées, sauf moi. Les voix et la musique du film viennent aussi d'une IA.</p><p>Polices : Young Serif et Atkinson Hyperlegible Next, sous licence libre SIL Open Font License.</p>"),
  ("LMNP pas à pas","<p>L'application aide à remplir une déclaration. Je ne suis pas expert-comptable, et elle ne remplace pas un conseil professionnel.</p>"),
  ("Vos données","<p>Tout est expliqué sur la page <a href=\"confidentialite.html\">Vos données</a>.</p>")])
 page('confidentialite.html','Vos données',"Ce que le site de Joseph Beurier recueille, pourquoi et pendant combien de temps.",'<p class="chapo">Pas de cookies, pas de publicité, pas de mesure d\'audience. Je reçois seulement ce que vous choisissez de m\'envoyer.</p>',[
@@ -348,6 +353,6 @@ v=lambda f:f+'?v='+hashlib.sha1(open(O_+f,'rb').read()).hexdigest()[:8]
 for f in('index.html','mentions-legales.html','confidentialite.html','404.html'):
   h=open(O_+f).read()
   h=re.sub(r' ([?!:;»])',chr(160)+r'\1',h).replace('« ','«'+chr(160))   # espaces insecables
-  for a in('style.css','mode.js','mot.js','fil.js'):h=h.replace(f'"{a}"',f'"{v(a)}"')
+  for a in('style.css','mode.js','mot.js','film.js','fil.js'):h=h.replace(f'"{a}"',f'"{v(a)}"')
   open(O_+f,'w').write(h)
 print('ok')
