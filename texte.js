@@ -41,6 +41,8 @@
      une barre d'icônes en bas qu'ils ne comptent pas : dans le doute, on lui garde sa place */
   function hauteur() {
     const h = Math.min(innerHeight, document.documentElement.clientHeight), mobile = matchMedia('(pointer: coarse) and (orientation: portrait)').matches;
+    /* les petits téléphones de 360 px n'annoncent pas tous la vraie hauteur : on s'y tient à ce qui se voit toujours */
+    if (innerWidth >= 350 && innerWidth <= 366) return Math.min(h, 544);
     return mobile && screen.height - h < 165 ? h - 50 : h;
   }
 
