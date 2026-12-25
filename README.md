@@ -16,7 +16,7 @@ Ouvrir `index.html` dans un navigateur.
 ## Modifier les textes ou les dessins
 Les pages `.html` et `style.css` sont fabriquées par `python3 dessins/fabriquer.py`.
 Modifier `dessins/fabriquer.py` (textes), `dessins/kit.py` (personnages) ou `dessins/style-base.css` (style), puis relancer la commande.
-`fil.js` se modifie directement.
+`fil.js` et `mode.js` se modifient directement, puis relancer la commande pour que les navigateurs voient le changement.
 
 ## Avant la mise en ligne définitive
 En haut de `dessins/fabriquer.py`, puis relancer la commande :

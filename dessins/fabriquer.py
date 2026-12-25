@@ -279,4 +279,11 @@ page('confidentialite.html','Vos données',"Ce que le site de Joseph Beurier rec
  ("Qui d'autre y a accès","<p>Personne à part moi, et les services qui font fonctionner le site et ma messagerie. Rien n'est vendu ni donné.</p>"),
  ("Vos droits",f"<p>Vous pouvez demander à voir vos données, à les corriger, à les supprimer ou à les récupérer. Vous pouvez aussi en limiter l'usage ou vous y opposer. Écrivez à {MAIL}, je réponds sous un mois au plus tard.</p><p>Si ma réponse ne vous convient pas, vous pouvez vous adresser à la CNIL, sur <a href=\"https://www.cnil.fr\">cnil.fr</a>.</p>"),
  ("Si cette page change","<p>La nouvelle version sera ici, avec sa date en haut.</p>")])
+# ---------- un numero de version par fichier, pour que les navigateurs prennent toujours la derniere version
+import hashlib
+v=lambda f:f+'?v='+hashlib.sha1(open(O_+f,'rb').read()).hexdigest()[:8]
+for f in('index.html','mentions-legales.html','confidentialite.html'):
+  h=open(O_+f).read()
+  for a in('style.css','mode.js','fil.js'):h=h.replace(f'"{a}"',f'"{v(a)}"')
+  open(O_+f,'w').write(h)
 print('ok')
