@@ -122,15 +122,14 @@
     const M = coeur.getScreenCTM(), b = document.body.getBoundingClientRect(), Lc = coeur.getTotalLength(), pc = [];
     for (let i = 0; i <= 60; i++) { const q = coeur.getPointAtLength(Lc * i / 60), r = new DOMPoint(q.x, q.y).matrixTransform(M); pc.push([r.x - b.left, r.y - b.top, 0]); }
     let dc = 0; for (let i = 1; i < pc.length; i++) dc += Math.hypot(pc[i][0] - pc[i - 1][0], pc[i][1] - pc[i - 1][1]);
-    const [cx, cy] = pc[60], u = M.a, v = M.d, o = mesurer($('.ouverture')), bas = o.y + o.h, droite = cx + 62 * u;
+    const [cx, cy] = pc[60], u = M.a, o = mesurer($('.ouverture')), bas = o.y + o.h, droite = etroit ? W - 20 : cx + 62 * u;
     A = new Fil($('#fil-a'), [...pc,
-      [cx + 9 * u, cy - v, 3], [cx + 24 * u, cy + v, 14],
-      /* sur téléphone, Joseph est retourné : le fil sort à gauche, longe le bord, puis fait un aller-retour sous le texte */
-      ...(etroit ? [[(cx + 24 * u + 11) / 2, cy + 14 * v, 22], [14, cy + 62 * v, 26], [11, cy + 130 * v, 26], [11, bas - 116, 22], [W * 0.16, bas - 82, 22], [W * 0.42, bas - 88, 26], [W * 0.7, bas - 80, 22], [W * 0.76, bas - 58, 14], [W * 0.62, bas - 42, 20], [W * 0.38, bas - 48, 24], [G.xg + 40, bas - 45, 22], [G.xg + 8, bas - 28, 22]]
-        : [[(cx + 24 * u + droite) / 2, cy + 14 * v, 26], [droite, cy + 58 * v, 30], [droite - 8 * u, cy + 116 * v, 30], [W * 0.66, bas - 66, 34], [W * 0.46, bas - 92, 34], [W * 0.26, bas - 66, 34], [G.xg + 60, bas - 78, 30]]), [G.xg, bas + (etroit ? 2 : -20), etroit ? 20 : 26], [G.xg, h.y - 60 > bas - 10 ? h.y - 60 : bas + (etroit ? 12 : 4), etroit ? 14 : 8], [G.xg, h.y + 24, 0]], etroit ? 0.5 : 1, dc);
+      [cx + 9 * u, cy - u, 3], [cx + 24 * u, cy + u, 14],
+      [(cx + 24 * u + droite) / 2, cy + 14 * u, 26], [droite, cy + (etroit ? 74 : 58) * u, 30], ...(etroit ? [[W - 11, cy + 130 * u, 26], [W - 11, bas - 112, 22]] : [[droite - 8 * u, cy + 116 * u, 30]]),
+      [W * (etroit ? 0.74 : 0.66), bas - (etroit ? 52 : 66), 34], [W * 0.46, bas - 92, 34], [W * 0.26, bas - 66, 34], ...(etroit ? [] : [[G.xg + 60, bas - 78, 30]]), [G.xg, bas - 20, 26], [G.xg, h.y - 60 > bas - 10 ? h.y - 60 : bas + 4, 8], [G.xg, h.y + 24, 0]], etroit ? 0.5 : 1, dc);
     A.fin = A.L;
     /* sur téléphone, le crayon attend contre Joseph tant qu'on n'a pas défilé : il ne cache ni le film ni le texte */
-    G.repos = etroit ? cy + 52 * v : 1e9;
+    G.repos = etroit ? cy + 16 * u : 1e9;
 
     /* 2. après la scène, le fil reprend exactement où il en était */
     const p = [[G.xd, h.y + h.h - 1, 0], [G.xd, h.y + h.h + 14, 8]], sols = [], n = [...document.querySelectorAll('[data-n]')].map(mesurer);
