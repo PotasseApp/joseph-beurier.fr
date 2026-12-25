@@ -35,13 +35,32 @@ nav a{padding:10px 0}
 #mode.nuit .soleil path{stroke:#FFC93C}
 @media (prefers-reduced-motion:reduce){#mode svg{transition:none}}
 
-.ouverture{max-width:1120px;margin:0 auto;padding:32px 24px 150px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 40px;align-items:center}
-.titre{align-self:end}.suite{grid-column:1;align-self:start}.ouverture .portrait{grid-column:2;grid-row:1/3}
-.bouton.flottant{display:none}
+.ouverture{max-width:1120px;margin:0 auto;padding:32px 24px 150px;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:0 8px;align-items:center}
+.ouverture h1{font-size:clamp(44px,5.5vw,71px)}
+.titre{align-self:end}.suite{grid-column:1;align-self:start}.suite p{font-size:21px}.ouverture .portrait{grid-column:2;grid-row:1/3}
 .ouverture .chapo{margin-top:24px}
-.boutons{margin-top:32px}
 .bouton{display:inline-flex;align-items:center;min-height:60px;padding:0 32px;border-radius:30px;background:var(--bouton);color:var(--sur-bouton);font-size:20px;font-weight:700;text-decoration:none}
 .bouton:hover{color:var(--sur-bouton);text-decoration:underline}
+/* le bouton flottant : devant Joseph sur l'accueil, puis plus petit et plus bas */
+.bouton.flottant{position:fixed;right:max(24px,calc((100vw - 1120px)/2));bottom:28px;z-index:4;transition:transform .35s,opacity .25s,visibility .25s}
+.flottant.accueil{transform:translateY(calc(-1*var(--lever,0px)))}
+.flottant .long,.flottant.accueil .court{display:none}.flottant.accueil .long{display:inline}
+.flottant.cache{opacity:0;visibility:hidden}
+
+/* la fenêtre pour écrire */
+#mot{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:2.5px solid var(--encre);border-radius:28px;background:var(--fond);color:var(--encre);overflow:auto;overscroll-behavior:contain}
+#mot::backdrop{background:rgba(20,35,92,.55)}
+#mot form{position:relative;padding:36px 36px 28px}
+#mot h2{font-size:34px;padding-right:44px;outline:none}
+#mot label{display:block;margin:20px 0 8px;font-weight:700}
+#mot textarea,#mot input{display:block;width:100%;padding:12px 16px;border:2px solid var(--encre);border-radius:14px;background:var(--fond);color:inherit;font:inherit;resize:vertical}
+#mot textarea{min-height:120px}
+#mot .bouton{margin-top:24px;border:0;font-family:inherit;cursor:pointer}
+#mot p{margin-top:16px;font-size:17px}#mot .suite-mot:empty{display:none}
+#mot .fermer{position:absolute;right:20px;top:20px;width:46px;height:46px;padding:11px;border:0;background:none;color:inherit;cursor:pointer}
+#mot .fermer path{fill:none;stroke:currentColor;stroke-width:3}
+#mot .copier{padding:8px 0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.bouton.flottant{transition:none}}
 
 /* l'histoire du noeud : la page descend, la scene reste */
 #histoire{height:400vh;position:relative}
@@ -133,9 +152,9 @@ html{scroll-padding-top:60px}nav a{display:none}nav .retour,nav .projets-lien{di
 /* la page de garde tient sur le premier ecran */
 .ouverture{padding:22px 24px 116px;gap:0}.titre,.suite{align-self:auto}.ouverture .portrait{grid-column:1;grid-row:auto;width:clamp(170px,calc((100svh - 322px)/1.15),320px);margin:10px auto 0}
 .ouverture h1{font-size:clamp(33px,10.2vw,54px)}.ouverture .chapo{margin-top:12px;font-size:19px;line-height:1.4}
-.suite{padding:14px 6px 0 0}.suite .boutons{display:none}
-.bouton.flottant{display:inline-flex;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:4;min-height:52px;padding:0 24px;font-size:18px;transition:opacity .25s,visibility .25s}
-.flottant.cache{opacity:0;visibility:hidden}
+.suite{padding:14px 6px 0 0}
+.bouton.flottant{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:52px;padding:0 24px;font-size:18px}
+.suite p{font-size:inherit}#mot{margin-top:16px}#mot form{padding:20px 20px 16px}#mot h2{font-size:26px}#mot .fermer{right:10px;top:9px}#mot label{margin:14px 0 6px;line-height:1.35}#mot textarea{min-height:0;height:104px}#mot .bouton{margin-top:18px;min-height:54px}#mot p{margin-top:12px}.flottant.accueil{padding:0 20px}
 .lmnp{padding-bottom:40px}.pied{margin-top:48px}.contact>div:first-child{padding-bottom:16px}
 }
 @media (max-width:345px){.tete-page>div{padding:0 14px;gap:8px}.nom{font-size:15px}nav{font-size:15px;gap:0 8px}}

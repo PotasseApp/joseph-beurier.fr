@@ -95,7 +95,6 @@ corps=f'''
 <div class="portrait">{HERO}</div>
 <div class="suite">
 <p>Vous avez des bénévoles, des plannings et beaucoup de bonne volonté. Et quelque part au milieu, un nœud. On regarde d'où il vient, puis on construit ensemble l'outil qui va avec.</p>
-<p class="boutons"><a class="bouton" href="#ecrire">Me raconter votre nœud</a></p>
 </div>
 </section>
 
@@ -195,7 +194,20 @@ corps=f'''
 </div>
 </section>
 </main>
-<a class="bouton flottant" href="#ecrire">M'écrire</a>
+<a class="bouton flottant accueil" href="#ecrire"><span class="long">Me raconter votre nœud</span><span class="court">M'écrire</span></a>
+<dialog id="mot" aria-labelledby="mot-titre">
+<form>
+<button type="button" class="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+<h2 id="mot-titre" tabindex="-1">C'est quoi, votre nœud ?</h2>
+<label for="mot-texte">Deux lignes suffisent, même en vrac</label>
+<textarea id="mot-texte" rows="5" required></textarea>
+<label for="mot-nom">Votre prénom et votre structure, si vous voulez</label>
+<input id="mot-nom" type="text" autocomplete="name">
+<button class="bouton">Préparer le mail</button>
+<p class="suite-mot" role="status"></p>
+<p class="direct">Ou directement à <strong class="adresse-mot">joseph.beurier@etik.com</strong> <button type="button" class="copier">Copier l'adresse</button></p>
+</form>
+</dialog>
 <svg id="grand-fil" aria-hidden="true"><g id="fil-a"></g><g id="fil-b"></g>{CRAYON}</svg>
 '''
 FOND='#14235C'
@@ -224,7 +236,7 @@ html=f'''<!DOCTYPE html>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>{corps}<script src="mode.js"></script><script src="fil.js"></script>
+<body>{corps}<script src="mode.js"></script><script src="mot.js"></script><script src="fil.js"></script>
 </body>
 </html>
 '''
@@ -282,7 +294,7 @@ page('mentions-legales.html','Mentions légales',"Qui édite et qui héberge le 
 page('confidentialite.html','Vos données',"Ce que le site de Joseph Beurier recueille, pourquoi et pendant combien de temps.",'<p class="chapo">Pas de cookies, pas de publicité, pas de mesure d\'audience. Je reçois seulement ce que vous choisissez de m\'envoyer.</p>',[
  ("Qui est responsable de vos données",f"<p>Joseph Beurier. Pour toute question : {MAIL}.</p>"),
  ("Quand vous visitez le site","<p>De mon côté, je n'enregistre rien. Les polices et les images sont rangées avec le site, votre navigateur ne va rien chercher ailleurs.</p><p>Si vous appuyez sur la lune ou le soleil, en haut de la page, votre choix est gardé dans votre navigateur, et nulle part ailleurs.</p>"+HOTES[HEBERGEUR][1]),
- ("Quand vous m'écrivez","<p>Je reçois ce que vous mettez dans votre message : votre nom, votre adresse email, le nom de votre structure, ce que vous me racontez.</p><ul><li><strong>Pourquoi :</strong> vous répondre et préparer notre échange.</li><li><strong>Sur quelle base :</strong> votre demande, avant un éventuel devis.</li><li><strong>Combien de temps :</strong> trois ans après notre dernier échange s'il n'y a pas de suite, puis je supprime.</li></ul>"),
+ ("Quand vous m'écrivez","<p>Je reçois ce que vous mettez dans votre message : votre nom, votre adresse email, le nom de votre structure, ce que vous me racontez.</p><p>La petite fenêtre « M'écrire » prépare le mail dans votre messagerie. Rien ne part tant que vous n'appuyez pas sur envoyer, et le site ne garde rien.</p><ul><li><strong>Pourquoi :</strong> vous répondre et préparer notre échange.</li><li><strong>Sur quelle base :</strong> votre demande, avant un éventuel devis.</li><li><strong>Combien de temps :</strong> trois ans après notre dernier échange s'il n'y a pas de suite, puis je supprime.</li></ul>"),
  ("Si nous travaillons ensemble","<p>Les données de votre équipe, de vos bénévoles ou de votre public restent les vôtres. On n'utilise que ce qui est utile, et on peut travailler sur des exemples inventés. Le devis précise où elles sont rangées et qui y a accès. Je ne les réutilise pas et je ne les montre pas sans votre accord.</p>"),
  ("Qui d'autre y a accès","<p>Personne à part moi, et les services qui font fonctionner le site et ma messagerie. Rien n'est vendu ni donné.</p>"),
  ("Vos droits",f"<p>Vous pouvez demander à voir vos données, à les corriger, à les supprimer ou à les récupérer. Vous pouvez aussi en limiter l'usage ou vous y opposer. Écrivez à {MAIL}, je réponds sous un mois au plus tard.</p><p>Si ma réponse ne vous convient pas, vous pouvez vous adresser à la CNIL, sur <a href=\"https://www.cnil.fr\">cnil.fr</a>.</p>"),
@@ -293,6 +305,6 @@ v=lambda f:f+'?v='+hashlib.sha1(open(O_+f,'rb').read()).hexdigest()[:8]
 for f in('index.html','mentions-legales.html','confidentialite.html'):
   h=open(O_+f).read()
   h=re.sub(r' ([?!:;»])',chr(160)+r'\1',h).replace('« ','«'+chr(160))   # espaces insecables
-  for a in('style.css','mode.js','fil.js'):h=h.replace(f'"{a}"',f'"{v(a)}"')
+  for a in('style.css','mode.js','mot.js','fil.js'):h=h.replace(f'"{a}"',f'"{v(a)}"')
   open(O_+f,'w').write(h)
 print('ok')

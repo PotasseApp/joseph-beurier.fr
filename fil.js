@@ -167,6 +167,10 @@
     G.lv = Math.max(10, (G.bas - 372) * G.k);
     G.crayon = 1 / G.k;
     humeurs = []; dernier = null;
+
+    /* sur l'accueil, le bouton flottant se place devant Joseph, sous le cœur */
+    const j = mesurer($('.ouverture .portrait')), bh = flottant.offsetHeight, fb = parseFloat(getComputedStyle(flottant).bottom);
+    flottant.style.setProperty('--lever', Math.max(0, innerHeight - fb - bh / 2 - (j.y + j.h * 0.83)).toFixed(0) + 'px');
   }
 
   /* ---------- la scène : le nœud passe de main en main ---------- */
@@ -276,6 +280,7 @@
     const cadence = 1 - (0.36 * H - G.lv) / (1.2 * H), apres = e * cadence;
     const r = histoire.getBoundingClientRect(); let bs = null;
     /* le bouton flottant s'efface devant l'histoire du nœud et devant le contact */
+    flottant.classList.toggle('accueil', ys < 0.3 * H);
     flottant.classList.toggle('cache', (r.top < H * 0.45 && r.bottom > H * 0.8) || contact.getBoundingClientRect().top < H * 0.85);
     const visible = r.top < innerHeight + 80 && r.bottom > -80;
     if (visible) bs = jouer(p, calme ? 0 : t, calme ? 1e6 : ys + 0.64 * H - h.y, calme ? 1e6 : apres);
