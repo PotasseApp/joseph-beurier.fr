@@ -5,8 +5,6 @@ ICI=pathlib.Path(__file__).parent
 BOUTON_MODE=('<button type="button" id="mode" aria-label="Passer en mode nuit">'
  '<svg class="lune" viewBox="0 0 32 32" aria-hidden="true"><path d="M20.4 4.6 C13.2 4.2 6 9 5.6 16.6 C5.4 23.8 11.4 28.2 17.8 27.4 C22.2 26.9 25.6 24.2 27 20.6 C22.6 22.4 17.4 20.8 15.6 16.4 C13.8 12 16 7.2 20.4 4.6 Z"/></svg>'
  '<svg class="soleil" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.2 9.6 C20 9.5 22.6 12.4 22.5 16.1 C22.4 19.8 19.8 22.5 16 22.4 C12.2 22.3 9.5 19.7 9.6 15.9 C9.7 12.3 12.4 9.7 16.2 9.6 Z"/><path d="M16 2.6 L16.2 5.6 M25.6 6.6 L23.4 8.8 M29.4 16 L26.5 16.2 M25.5 25.6 L23.3 23.3 M16 29.4 L15.9 26.4 M6.5 25.5 L8.7 23.4 M2.6 16.1 L5.5 16 M6.6 6.5 L8.8 8.7"/></svg></button>')
-BOUTON_SON=('<button type="button" id="son" aria-pressed="false" aria-label="Mettre le son">'
- '<svg viewBox="0 0 32 32" aria-hidden="true"><path class="hp" d="M4.8 12.4 L10.2 12.2 L16.6 6.4 C17 13 16.8 19.4 16.8 25.8 L10.4 20 L5 20 C4.6 17.4 4.6 14.8 4.8 12.4 Z"/><path class="ondes" d="M20.6 12.2 C22.6 14.6 22.6 17.8 20.7 20.2 M24.2 8.8 C28 13.2 27.9 19.4 24.4 23.6"/><path class="muet" d="M21 12.8 L27.6 19.8 M27.6 12.7 L21 19.9"/></svg></button>')
 # ---------- reglages du site
 BROUILLON=True        # True : les moteurs de recherche ignorent le site. Passer a False a la mise en ligne definitive.
 HEBERGEUR='github'    # 'github' maintenant, 'infomaniak' quand le site y sera.
@@ -86,7 +84,7 @@ corps=f'''
 <header class="tete-page"><div>
 <a class="nom" href="#haut">joseph-beurier.fr</a>
 <nav aria-label="Menu"><a href="#travail">Comment je m'y prends</a><a class="projets-lien" href="#fait">Mes projets</a><a href="#moi">Qui je suis</a><a href="#ecrire"><strong>M'écrire</strong></a>
-{BOUTON_SON}{BOUTON_MODE}</nav>
+{BOUTON_MODE}</nav>
 </div></header>
 <main id="contenu">
 <section id="haut" class="ouverture">
@@ -251,7 +249,7 @@ html=f'''<!DOCTYPE html>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>{corps}<script src="mode.js"></script><script src="mot.js"></script><script src="son.js"></script><script src="fil.js"></script>
+<body>{corps}<script src="mode.js"></script><script src="mot.js"></script><script src="fil.js"></script>
 </body>
 </html>
 '''
@@ -303,12 +301,12 @@ def page(fichier,titre,desc,intro,parties):
 page('mentions-legales.html','Mentions légales',"Qui édite et qui héberge le site de Joseph Beurier.",'<p class="chapo">Qui est derrière ce site, et où il est rangé.</p>',[
  ("Qui édite ce site",QUI+"<p>Directeur de la publication : Joseph Beurier.</p>"),
  ("Qui héberge ce site",HOTES[HEBERGEUR][0]),
- ("Textes, photo et dessins","<p>Vous pouvez citer de courts extraits de ce site en indiquant d'où ils viennent. Pour le reste, écrivez-moi avant de réutiliser quelque chose.</p><p>Les dessins ont été tracés par une IA à partir de mes idées. Les personnes dessinées sont inventées, sauf moi. Les sons viennent aussi d'une IA.</p><p>Polices : Young Serif et Atkinson Hyperlegible Next, sous licence libre SIL Open Font License.</p>"),
+ ("Textes, photo et dessins","<p>Vous pouvez citer de courts extraits de ce site en indiquant d'où ils viennent. Pour le reste, écrivez-moi avant de réutiliser quelque chose.</p><p>Les dessins ont été tracés par une IA à partir de mes idées. Les personnes dessinées sont inventées, sauf moi.</p><p>Polices : Young Serif et Atkinson Hyperlegible Next, sous licence libre SIL Open Font License.</p>"),
  ("LMNP pas à pas","<p>L'application aide à remplir une déclaration. Je ne suis pas expert-comptable, et elle ne remplace pas un conseil professionnel.</p>"),
  ("Vos données","<p>Tout est expliqué sur la page <a href=\"confidentialite.html\">Vos données</a>.</p>")])
 page('confidentialite.html','Vos données',"Ce que le site de Joseph Beurier recueille, pourquoi et pendant combien de temps.",'<p class="chapo">Pas de cookies, pas de publicité, pas de mesure d\'audience. Je reçois seulement ce que vous choisissez de m\'envoyer.</p>',[
  ("Qui est responsable de vos données",f"<p>Joseph Beurier. Pour toute question : {MAIL}.</p>"),
- ("Quand vous visitez le site","<p>De mon côté, je n'enregistre rien. Les polices et les images sont rangées avec le site, votre navigateur ne va rien chercher ailleurs.</p><p>Si vous appuyez sur la lune ou le soleil, en haut de la page, votre choix est gardé dans votre navigateur, et nulle part ailleurs. C'est pareil pour le son.</p>"+HOTES[HEBERGEUR][1]),
+ ("Quand vous visitez le site","<p>De mon côté, je n'enregistre rien. Les polices et les images sont rangées avec le site, votre navigateur ne va rien chercher ailleurs.</p><p>Si vous appuyez sur la lune ou le soleil, en haut de la page, votre choix est gardé dans votre navigateur, et nulle part ailleurs.</p>"+HOTES[HEBERGEUR][1]),
  ("Quand vous m'écrivez","<p>Je reçois ce que vous mettez dans votre message : votre nom, votre adresse email, le nom de votre structure, ce que vous me racontez.</p><p>La petite fenêtre « M'écrire » prépare le mail dans votre messagerie. Rien ne part tant que vous n'appuyez pas sur envoyer, et le site ne garde rien.</p><ul><li><strong>Pourquoi :</strong> vous répondre et préparer notre échange.</li><li><strong>Sur quelle base :</strong> votre demande, avant un éventuel devis.</li><li><strong>Combien de temps :</strong> trois ans après notre dernier échange s'il n'y a pas de suite, puis je supprime.</li></ul>"),
  ("Si nous travaillons ensemble","<p>Les données de votre équipe, de vos bénévoles ou de votre public restent les vôtres. On n'utilise que ce qui est utile, et on peut travailler sur des exemples inventés. Le devis précise où elles sont rangées et qui y a accès. Je ne les réutilise pas et je ne les montre pas sans votre accord.</p>"),
  ("Qui d'autre y a accès","<p>Personne à part moi, et les services qui font fonctionner le site et ma messagerie. Rien n'est vendu ni donné.</p>"),
@@ -350,6 +348,6 @@ v=lambda f:f+'?v='+hashlib.sha1(open(O_+f,'rb').read()).hexdigest()[:8]
 for f in('index.html','mentions-legales.html','confidentialite.html','404.html'):
   h=open(O_+f).read()
   h=re.sub(r' ([?!:;»])',chr(160)+r'\1',h).replace('« ','«'+chr(160))   # espaces insecables
-  for a in('style.css','mode.js','mot.js','son.js','fil.js'):h=h.replace(f'"{a}"',f'"{v(a)}"')
+  for a in('style.css','mode.js','mot.js','fil.js'):h=h.replace(f'"{a}"',f'"{v(a)}"')
   open(O_+f,'w').write(h)
 print('ok')
