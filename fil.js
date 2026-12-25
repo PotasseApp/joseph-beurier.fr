@@ -114,8 +114,9 @@
     /* repères de la scène : où passe la verticale de gauche, où sort celle de droite */
     const er = epingle.getBoundingClientRect(), inv = (x, y) => { const p = new DOMPoint(x, y).matrixTransform(scene.getScreenCTM().inverse()); return [p.x, p.y]; };
     const px = (x) => new DOMPoint(x, 0).matrixTransform(scene.getScreenCTM()).x - document.body.getBoundingClientRect().left;
-    vue(0); G.k = scene.getScreenCTM().a; G.haut = inv(0, er.top)[1]; G.xg = px(30);
-    vue(LARGE - G.fen); G.bas = inv(0, er.bottom)[1]; G.xd = etroit && !couche ? W - 12 : px(X[3] + 305); G.xr = inv(G.xd + document.body.getBoundingClientRect().left, er.top)[0];
+    const cadre = (x) => borne(x - G.fen / 2, 0, LARGE - G.fen);
+    vue(cadre(C[0])); G.k = scene.getScreenCTM().a; G.haut = inv(0, er.top)[1]; G.xg = px(30);
+    vue(cadre(C[3])); G.bas = inv(0, er.bottom)[1]; G.xd = etroit && !couche ? W - 12 : px(X[3] + 305); G.xr = inv(G.xd + document.body.getBoundingClientRect().left, er.top)[0];
 
     /* 1. le cœur, puis le fil qui en sort */
     const M = coeur.getScreenCTM(), b = document.body.getBoundingClientRect(), Lc = coeur.getTotalLength(), pc = [];
@@ -244,6 +245,7 @@
     humeur(2, p < 0.3 ? 'sourire' : p < 0.38 ? 'agace' : rage ? 'crie' : p < 0.68 ? 'surpris' : p < 0.81 ? 'sourire' : 'grand');
     humeur(3, p < 0.38 ? 'sourire' : p < 0.54 ? 'surpris' : p < 0.73 ? 'pense' : p < 0.81 ? 'sourire' : 'grand');
     acteurs.forEach((g, i) => { const on = i === 0 ? su > la * 0.86 : i === 3 ? p > 0.53 : kx > X[i] + 40; g.forEach((e) => e.classList.toggle('eteint', !on)); });
+    if (window.sonEffet) { if (rage && !scene.classList.contains('fache')) window.sonEffet('corde'); if (p > 0.85 && !scene.classList.contains('outil')) window.sonEffet('outil'); }
     scene.classList.toggle('fache', rage); scene.classList.toggle('outil', p > 0.85);
     const ici = p < 0.17 ? 0 : p < 0.55 ? 1 : p < 0.78 ? 2 : 3;
     recits.forEach((e, i) => e.classList.toggle('ici', i === ici));
@@ -253,11 +255,17 @@
 
   /* ---------- le crayon : il penche dans le sens du trait, avec un peu de retard ---------- */
   function Crayon(el) {
-    let a = 38, x = null, y = null, vx = 0, vy = 0;
-    return (pt, dt, ech = 1) => {
+    let a = 38, x = null, y = null, vx = 0, vy = 0, cap = null, tour = 0;
+    return (pt, dt, ech = 1, ampli = 1) => {
+      el.vitesse = 0;
       el.style.opacity = pt && !calme ? 1 : 0;
       if (!pt) return;
-      if (x !== null) { const f = 1 - Math.exp(-dt / 140); vx += (borne((pt[0] - x) / dt * 1.4, -1, 1) - vx) * f; vy += (borne((pt[1] - y) / dt * 1.4, -1, 1) - vy) * f; }
+      if (x !== null) {
+        /* de quoi faire entendre le crayon : sa vitesse, et si ça tourne */
+        const l = Math.hypot(pt[0] - x, pt[1] - y);
+        if (l > 0.4) { const c = Math.atan2(pt[1] - y, pt[0] - x); if (cap !== null) { let d = Math.abs(c - cap); if (d > Math.PI) d = 2 * Math.PI - d; tour += (borne(d / Math.max(l, 2) * 45) - tour) * (1 - Math.exp(-dt / 60)); } cap = c; }
+        el.vitesse = l * ampli / dt; el.virage = tour;
+        const f = 1 - Math.exp(-dt / 140); vx += (borne((pt[0] - x) / dt * 1.4, -1, 1) - vx) * f; vy += (borne((pt[1] - y) / dt * 1.4, -1, 1) - vy) * f; }
       [x, y] = pt;
       a += (38 - 13 * vx + 7 * vy - a) * (1 - Math.exp(-dt / 180));
       el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)}) scale(${ech.toFixed(3)})`);
@@ -298,12 +306,14 @@
     const q = max > 0 ? borne(ys / max) : 1, bas = h.y + h.h + Math.max(e < 1.2 * H ? apres - G.lv : -1e9, e >= 1.2 * H ? e - 0.36 * H : -1e9) + 0.42 * H * Math.pow(q, 6);
     const lb = calme ? B.L : ys < finEpingle ? 0 : B.longueur(bas);
     B.tracer(lb);
+    if (reponse && window.sonEffet && B.fait >= reponse.a && !reponse.el.classList.contains('vue')) window.sonEffet('outil', 0.6);
     if (reponse) reponse.el.classList.toggle('vue', B.fait >= reponse.a);
     allumes.forEach((s) => s.el.classList.toggle('eteint', B.fait < s.a));
 
     const surA = A.fait > 0 && A.fait < A.L - 26 && lb <= 0, surB = lb > 0 && lb < B.L - 1;
     crayon(surB ? B.point(lb) : surA ? A.point(A.fait) : null, dt, G.taille);
-    crayonScene(surA || surB || !visible ? null : bs, dt, G.crayon * G.taille);
+    crayonScene(surA || surB || !visible ? null : bs, dt, G.crayon * G.taille, G.k);
+    if (window.sonCrayon) { const c = $('#crayon'), d = $('#crayon-scene'), m = d.vitesse > c.vitesse ? d : c; window.sonCrayon(m.vitesse || 0, m.virage || 0); }
     requestAnimationFrame(image);
   }
   poser();

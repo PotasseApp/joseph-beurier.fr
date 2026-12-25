@@ -5,6 +5,8 @@ ICI=pathlib.Path(__file__).parent
 BOUTON_MODE=('<button type="button" id="mode" aria-label="Passer en mode nuit">'
  '<svg class="lune" viewBox="0 0 32 32" aria-hidden="true"><path d="M20.4 4.6 C13.2 4.2 6 9 5.6 16.6 C5.4 23.8 11.4 28.2 17.8 27.4 C22.2 26.9 25.6 24.2 27 20.6 C22.6 22.4 17.4 20.8 15.6 16.4 C13.8 12 16 7.2 20.4 4.6 Z"/></svg>'
  '<svg class="soleil" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.2 9.6 C20 9.5 22.6 12.4 22.5 16.1 C22.4 19.8 19.8 22.5 16 22.4 C12.2 22.3 9.5 19.7 9.6 15.9 C9.7 12.3 12.4 9.7 16.2 9.6 Z"/><path d="M16 2.6 L16.2 5.6 M25.6 6.6 L23.4 8.8 M29.4 16 L26.5 16.2 M25.5 25.6 L23.3 23.3 M16 29.4 L15.9 26.4 M6.5 25.5 L8.7 23.4 M2.6 16.1 L5.5 16 M6.6 6.5 L8.8 8.7"/></svg></button>')
+BOUTON_SON=('<button type="button" id="son" aria-pressed="false" aria-label="Mettre le son">'
+ '<svg viewBox="0 0 32 32" aria-hidden="true"><path class="hp" d="M4.8 12.4 L10.2 12.2 L16.6 6.4 C17 13 16.8 19.4 16.8 25.8 L10.4 20 L5 20 C4.6 17.4 4.6 14.8 4.8 12.4 Z"/><path class="ondes" d="M20.6 12.2 C22.6 14.6 22.6 17.8 20.7 20.2 M24.2 8.8 C28 13.2 27.9 19.4 24.4 23.6"/><path class="muet" d="M21 12.8 L27.6 19.8 M27.6 12.7 L21 19.9"/></svg></button>')
 # ---------- reglages du site
 BROUILLON=True        # True : les moteurs de recherche ignorent le site. Passer a False a la mise en ligne definitive.
 HEBERGEUR='github'    # 'github' maintenant, 'infomaniak' quand le site y sera.
@@ -84,7 +86,7 @@ corps=f'''
 <header class="tete-page"><div>
 <a class="nom" href="#haut">joseph-beurier.fr</a>
 <nav aria-label="Menu"><a href="#travail">Comment je m'y prends</a><a class="projets-lien" href="#fait">Mes projets</a><a href="#moi">Qui je suis</a><a href="#ecrire"><strong>M'écrire</strong></a>
-{BOUTON_MODE}</nav>
+{BOUTON_SON}{BOUTON_MODE}</nav>
 </div></header>
 <main id="contenu">
 <section id="haut" class="ouverture">
@@ -188,6 +190,12 @@ corps=f'''
 <h2>C'est quoi, votre nœud ?</h2>
 <p class="chapo">Racontez-le-moi en deux lignes, même en vrac. Surtout en vrac.</p>
 <a data-n="fin" class="adresse" href="mailto:joseph.beurier@etik.com">joseph.beurier@etik.com</a>
+<h3>Et après ?</h3>
+<ol class="apres">
+<li><strong>Je vous réponds sous 72 heures.</strong> C'est moi qui lis, et c'est moi qui écris.</li>
+<li><strong>On s'appelle une demi-heure, ou on se voit.</strong> C'est gratuit et ça n'engage à rien.</li>
+<li><strong>Vous décidez.</strong> Si l'idée vous plaît, vous recevez un devis clair avant que je commence quoi que ce soit.</li>
+</ol>
 <p class="pied">Joseph Beurier, Sarthe, Mayenne et Doubs<br><a href="mentions-legales.html">Mentions légales</a> <a href="confidentialite.html">Vos données</a></p>
 </div>
 <div class="portrait">{S(joseph('sourire','menton',dx=-6),'20 14 290 380','Joseph écoute, la main au menton')}</div>
@@ -199,7 +207,14 @@ corps=f'''
 <form>
 <button type="button" class="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
 <h2 id="mot-titre" tabindex="-1">C'est quoi, votre nœud ?</h2>
-<label for="mot-texte">Deux lignes suffisent, même en vrac</label>
+<fieldset class="departs"><legend>Ça ressemble à quoi ?</legend>
+<button type="button" data-debut="Bonjour Joseph, notre nœud, c'est le planning : ">Un planning</button>
+<button type="button" data-debut="Bonjour Joseph, notre nœud, ce sont les inscriptions : ">Des inscriptions</button>
+<button type="button" data-debut="Bonjour Joseph, notre nœud, ce sont les listes, il y en a partout : ">Des listes partout</button>
+<button type="button" data-debut="Bonjour Joseph, notre nœud, c'est l'administratif : ">De l'administratif</button>
+<button type="button" data-debut="Bonjour Joseph, ça coince chez nous et je ne sais pas trop par où commencer. ">Je ne sais pas trop</button>
+</fieldset>
+<label for="mot-texte">Racontez-moi, deux lignes suffisent</label>
 <textarea id="mot-texte" rows="5" required></textarea>
 <label for="mot-nom">Votre prénom et votre structure, si vous voulez</label>
 <input id="mot-nom" type="text" autocomplete="name">
@@ -236,7 +251,7 @@ html=f'''<!DOCTYPE html>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>{corps}<script src="mode.js"></script><script src="mot.js"></script><script src="fil.js"></script>
+<body>{corps}<script src="mode.js"></script><script src="mot.js"></script><script src="son.js"></script><script src="fil.js"></script>
 </body>
 </html>
 '''
@@ -288,23 +303,53 @@ def page(fichier,titre,desc,intro,parties):
 page('mentions-legales.html','Mentions légales',"Qui édite et qui héberge le site de Joseph Beurier.",'<p class="chapo">Qui est derrière ce site, et où il est rangé.</p>',[
  ("Qui édite ce site",QUI+"<p>Directeur de la publication : Joseph Beurier.</p>"),
  ("Qui héberge ce site",HOTES[HEBERGEUR][0]),
- ("Textes, photo et dessins","<p>Vous pouvez citer de courts extraits de ce site en indiquant d'où ils viennent. Pour le reste, écrivez-moi avant de réutiliser quelque chose.</p><p>Les dessins ont été tracés par une IA à partir de mes idées. Les personnes dessinées sont inventées, sauf moi.</p><p>Polices : Young Serif et Atkinson Hyperlegible Next, sous licence libre SIL Open Font License.</p>"),
+ ("Textes, photo et dessins","<p>Vous pouvez citer de courts extraits de ce site en indiquant d'où ils viennent. Pour le reste, écrivez-moi avant de réutiliser quelque chose.</p><p>Les dessins ont été tracés par une IA à partir de mes idées. Les personnes dessinées sont inventées, sauf moi. Les sons viennent aussi d'une IA.</p><p>Polices : Young Serif et Atkinson Hyperlegible Next, sous licence libre SIL Open Font License.</p>"),
  ("LMNP pas à pas","<p>L'application aide à remplir une déclaration. Je ne suis pas expert-comptable, et elle ne remplace pas un conseil professionnel.</p>"),
  ("Vos données","<p>Tout est expliqué sur la page <a href=\"confidentialite.html\">Vos données</a>.</p>")])
 page('confidentialite.html','Vos données',"Ce que le site de Joseph Beurier recueille, pourquoi et pendant combien de temps.",'<p class="chapo">Pas de cookies, pas de publicité, pas de mesure d\'audience. Je reçois seulement ce que vous choisissez de m\'envoyer.</p>',[
  ("Qui est responsable de vos données",f"<p>Joseph Beurier. Pour toute question : {MAIL}.</p>"),
- ("Quand vous visitez le site","<p>De mon côté, je n'enregistre rien. Les polices et les images sont rangées avec le site, votre navigateur ne va rien chercher ailleurs.</p><p>Si vous appuyez sur la lune ou le soleil, en haut de la page, votre choix est gardé dans votre navigateur, et nulle part ailleurs.</p>"+HOTES[HEBERGEUR][1]),
+ ("Quand vous visitez le site","<p>De mon côté, je n'enregistre rien. Les polices et les images sont rangées avec le site, votre navigateur ne va rien chercher ailleurs.</p><p>Si vous appuyez sur la lune ou le soleil, en haut de la page, votre choix est gardé dans votre navigateur, et nulle part ailleurs. C'est pareil pour le son.</p>"+HOTES[HEBERGEUR][1]),
  ("Quand vous m'écrivez","<p>Je reçois ce que vous mettez dans votre message : votre nom, votre adresse email, le nom de votre structure, ce que vous me racontez.</p><p>La petite fenêtre « M'écrire » prépare le mail dans votre messagerie. Rien ne part tant que vous n'appuyez pas sur envoyer, et le site ne garde rien.</p><ul><li><strong>Pourquoi :</strong> vous répondre et préparer notre échange.</li><li><strong>Sur quelle base :</strong> votre demande, avant un éventuel devis.</li><li><strong>Combien de temps :</strong> trois ans après notre dernier échange s'il n'y a pas de suite, puis je supprime.</li></ul>"),
  ("Si nous travaillons ensemble","<p>Les données de votre équipe, de vos bénévoles ou de votre public restent les vôtres. On n'utilise que ce qui est utile, et on peut travailler sur des exemples inventés. Le devis précise où elles sont rangées et qui y a accès. Je ne les réutilise pas et je ne les montre pas sans votre accord.</p>"),
  ("Qui d'autre y a accès","<p>Personne à part moi, et les services qui font fonctionner le site et ma messagerie. Rien n'est vendu ni donné.</p>"),
  ("Vos droits",f"<p>Vous pouvez demander à voir vos données, à les corriger, à les supprimer ou à les récupérer. Vous pouvez aussi en limiter l'usage ou vous y opposer. Écrivez à {MAIL}, je réponds sous un mois au plus tard.</p><p>Si ma réponse ne vous convient pas, vous pouvez vous adresser à la CNIL, sur <a href=\"https://www.cnil.fr\">cnil.fr</a>.</p>"),
  ("Si cette page change","<p>La nouvelle version sera ici, avec sa date en haut.</p>")])
+# ---------- page introuvable
+BASE='/joseph-beurier.fr/' if HEBERGEUR=='github' else '/'
+PERDU=fil('M-190 300 C-150 340 -110 300 -70 330 C-30 356 10 326 56 318')+fil('M244 318 C268 322 262 346 274 358 C284 368 300 360 306 372')+P('M306 372 L318 372 M306 372 L314 382 M306 372 L304 385','none',B,3)
+open(O_+'404.html','w').write(f'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<base href="{BASE}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable, Joseph Beurier</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="tete-page"><div>
+<a class="nom" href="index.html">joseph-beurier.fr</a>
+<nav aria-label="Menu"><a class="retour" href="index.html">Retour<span> au site</span></a>{BOUTON_MODE}</nav>
+</div></header>
+<main class="perdu">
+<div><h1>Vous avez perdu le fil</h1>
+<p class="chapo">Cette page n'existe pas, ou elle n'existe plus. Ça arrive aux meilleurs, et ça se rattrape.</p>
+<p><a class="bouton" href="index.html">Reprendre au début</a></p>
+<p>Vous cherchiez quelque chose de précis ? <a href="index.html#ecrire">Écrivez-moi</a>, je vous aide à le retrouver.</p></div>
+{S(joseph('surpris','tient',objet=PERDU,dx=-6),'-190 14 520 386','Joseph tient un fil coupé, l’autre bout pend')}
+</main>
+<script src="mode.js"></script>
+</body>
+</html>
+''')
 # ---------- un numero de version par fichier, pour que les navigateurs prennent toujours la derniere version
 import hashlib
 v=lambda f:f+'?v='+hashlib.sha1(open(O_+f,'rb').read()).hexdigest()[:8]
-for f in('index.html','mentions-legales.html','confidentialite.html'):
+for f in('index.html','mentions-legales.html','confidentialite.html','404.html'):
   h=open(O_+f).read()
   h=re.sub(r' ([?!:;»])',chr(160)+r'\1',h).replace('« ','«'+chr(160))   # espaces insecables
-  for a in('style.css','mode.js','mot.js','fil.js'):h=h.replace(f'"{a}"',f'"{v(a)}"')
+  for a in('style.css','mode.js','mot.js','son.js','fil.js'):h=h.replace(f'"{a}"',f'"{v(a)}"')
   open(O_+f,'w').write(h)
 print('ok')

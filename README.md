@@ -7,6 +7,8 @@ Le site personnel de Joseph Beurier. Du HTML, du CSS et un peu de JavaScript, ri
 - `mentions-legales.html`, `confidentialite.html` : les pages légales
 - `mode.js` : le bouton lune / soleil
 - `mot.js` : la fenêtre « M'écrire »
+- `son.js`, `sons/` : le bouton son, coupé par défaut (crayon, corde, outil)
+- `404.html` : la page introuvable. Elle est prévue pour GitHub Pages ; ailleurs, le serveur doit être réglé pour l'afficher
 - `fil.js` : le fil qui se déroule, la scène du nœud, le crayon
 - `images/`, `polices/` : tout est hébergé ici, rien n'est chargé ailleurs
 - `dessins/` : le code Python qui trace les personnages
@@ -17,7 +19,7 @@ Ouvrir `index.html` dans un navigateur.
 ## Modifier les textes ou les dessins
 Les pages `.html` et `style.css` sont fabriquées par `python3 dessins/fabriquer.py`.
 Modifier `dessins/fabriquer.py` (textes), `dessins/kit.py` (personnages) ou `dessins/style-base.css` (style), puis relancer la commande.
-`fil.js`, `mode.js` et `mot.js` se modifient directement, puis relancer la commande pour que les navigateurs voient le changement.
+`fil.js`, `mode.js`, `mot.js` et `son.js` se modifient directement, puis relancer la commande pour que les navigateurs voient le changement.
 
 ## Avant la mise en ligne définitive
 En haut de `dessins/fabriquer.py`, puis relancer la commande :
