@@ -23,8 +23,8 @@ svg path,svg circle{stroke-linecap:round;stroke-linejoin:round}
 
 .tete-page{position:sticky;top:0;z-index:5;background:var(--fond);border-bottom:2px solid var(--encre)}
 .tete-page>div{max-width:1200px;height:70px;margin:0 auto;padding:0 24px;display:flex;gap:32px;align-items:center;justify-content:space-between}
-/* la signature : l'étiquette jaune, contour encre, un peu penchée */
-.fr{display:inline-block;margin-left:.18em;padding:0 .3em .05em .2em;border:2px solid #1E1B2B;border-radius:.42em;background:#FFC93C;color:#1E1B2B;line-height:1.25;transform:rotate(-4deg)}
+/* la signature : le « .fr » sur fond jaune */
+.fr{display:inline-block;margin-left:.14em;padding:0 .3em .05em .2em;border-radius:.36em;background:#FFC93C;color:#1E1B2B;line-height:1.3}
 .nom{white-space:nowrap;font-size:22px;font-weight:700;text-decoration:none;padding:8px 0}
 nav{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center}
 nav a{padding:10px 0}
@@ -191,7 +191,9 @@ html{scroll-padding-top:60px}nav a{display:none}nav .retour,nav .projets-lien{di
 /* écran peu haut : le petit bouton, pour ne pas cacher le texte */
 @media (max-width:820px) and (max-height:740px){.flottant.accueil .long{display:none}.flottant.accueil .court{display:inline}}
 @media (max-width:430px) and (max-height:740px){.ouverture{padding-top:16px}.voir{margin-top:14px;gap:10px;padding:5px 22px 5px 5px}}
-@media (max-width:430px) and (max-height:620px){.ouverture .portrait{--l:calc(61vw - 30px)}.voir{padding-right:12px;gap:8px}.voir svg{width:42px;height:42px}.voir strong{font-size:17px}.voir strong span{display:block;white-space:nowrap}.bouton.flottant.accueil{padding:0 17px}.ouverture .chapo,.ouverture .suite p{font-size:clamp(15px,4.5vw,17px);line-height:1.34}.ouverture .suite p{margin-top:8px}}
+/* écran court : le bouton du film sur deux lignes, à côté de « M'écrire » */
+@media (max-width:430px) and (max-height:700px){.voir{padding-right:12px;gap:8px}.voir svg{width:42px;height:42px}.voir strong{font-size:17px}.voir strong span{display:block;white-space:nowrap}.bouton.flottant.accueil{padding:0 17px}}
+@media (max-width:430px) and (max-height:620px){.ouverture .portrait{--l:calc(61vw - 30px)}.ouverture{padding-top:14px}.voir{margin-top:11px}.ouverture .chapo,.ouverture .suite p{font-size:clamp(15px,4.5vw,17px);line-height:1.34}.ouverture .suite p{margin-top:8px}}
 @media (max-width:379px){.nom{font-size:17px}nav{font-size:16px}}
 @media (max-width:345px){.tete-page>div{padding:0 14px;gap:8px}.nom{font-size:15px}nav{font-size:15px;gap:0 8px}.voir strong{font-size:16px}.bouton.flottant.accueil{padding:0 14px;font-size:16px}}
 /* téléphone couché : le dessin à gauche, le texte à droite */

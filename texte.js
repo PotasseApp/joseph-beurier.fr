@@ -37,8 +37,15 @@
   }
   const remonter = (T, l) => { const L = []; let j = T.length - 1; while (j > 0) { const q = T[j][l]; L.unshift(q); j = q.i; l = q.l; } return L; };
 
+  /* hauteur vraiment visible, stable quand la barre d'adresse se cache. Certains navigateurs Android ont aussi
+     une barre d'icônes en bas qu'ils ne comptent pas : dans le doute, on lui garde sa place */
+  function hauteur() {
+    const h = Math.min(innerHeight, document.documentElement.clientHeight), mobile = matchMedia('(pointer: coarse) and (orientation: portrait)').matches;
+    return mobile && screen.height - h < 165 ? h - 50 : h;
+  }
+
   function habiller() {
-    const cle = innerWidth + ' ' + innerHeight + ' ' + document.fonts.status;
+    const H = hauteur(), cle = innerWidth + ' ' + H + ' ' + document.fonts.status;
     if (cle === dernier) return;
     dernier = cle;
     dessin.style.width = '';
@@ -61,10 +68,10 @@
     toile.font = `${st.fontWeight} 100px ${st.fontFamily}`;
     const M = textes.map(mesurer);
     /* le bouton du film doit tenir sur le premier écran */
-    const bas = innerHeight - (innerWidth < 345 ? 72 : 10) - film.offsetHeight - parseFloat(getComputedStyle(film).marginTop) - a.top - scrollY;
+    const bas = H < 430 ? 1e9 : H - 10 - film.offsetHeight - parseFloat(getComputedStyle(film).marginTop) - a.top - scrollY;
     /* on joue un peu sur la taille du texte, celle du dessin, la hauteur de départ et l'écart entre les paragraphes */
     let mieux = null;
-    for (const s of [1, 0.97, 1.03, 0.94, 1.06, 0.91, 0.88]) for (const k of [1, 0.985, 1.015, 0.97, 1.03, 0.955]) for (const haut of [0, 7, 14, 21]) {
+    for (const s of [1, 0.97, 1.03, 0.94, 1.06, 0.91, 0.88, 0.85]) for (const k of [1, 0.985, 1.015, 0.97, 1.03, 0.955, 0.94, 0.925]) for (const haut of [0, 7, 14, 21]) {
       const f = f0 * k, h = f * ratio, prix = Math.abs(k - 1) * 30 + Math.abs(s - 1) * 100 + haut * 0.1;
       if (mieux && prix >= mieux.c) continue;
       const place = (dy) => { const m = []; return (l) => (m[l] ??= (() => { const y = l * h + dy, x = bord(y + 0.12 * h, y + 0.98 * h, s); return { w: Math.min(droite, x), contre: x < droite }; })()); };
@@ -74,7 +81,7 @@
           const c1 = ta.c + prix + (e - ecart) * 0.32 + n * 0.3;
           if (mieux && c1 >= mieux.c) break;
           const B = composer(M[1], place(haut + e), f, n);
-          B[M[1].length].forEach((tb, q) => { const c = c1 + tb.c + (q - n) * 1.2 + Math.min(20, Math.max(0, haut + e + q * h - bas) * 0.6); if (!mieux || c < mieux.c) mieux = { c, f, h, s, e, haut, A, B, n, q }; });
+          B[M[1].length].forEach((tb, q) => { const c = c1 + tb.c + (q - n) * 1.2 + Math.min(60, Math.max(0, haut + e + q * h - bas) * 1.2); if (!mieux || c < mieux.c) mieux = { c, f, h, s, e, haut, A, B, n, q }; });
         }
       });
     }
