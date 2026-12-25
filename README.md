@@ -8,6 +8,7 @@ Le site personnel de Joseph Beurier. Du HTML, du CSS et un peu de JavaScript, ri
 - `mode.js` : le bouton lune / soleil
 - `mot.js` : la fenêtre « M'écrire »
 - `son.js`, `sons/` : le bouton son, coupé par défaut (crayon, corde, outil)
+- `videos/` : la vidéo de l'histoire du nœud, à partager
 - `404.html` : la page introuvable. Elle est prévue pour GitHub Pages ; ailleurs, le serveur doit être réglé pour l'afficher
 - `fil.js` : le fil qui se déroule, la scène du nœud, le crayon
 - `images/`, `polices/` : tout est hébergé ici, rien n'est chargé ailleurs
